@@ -1,0 +1,124 @@
+<!DOCTYPE html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#100b25"><title>Enrique Studio · Home</title><style>:root{color-scheme:dark;--glass:linear-gradient(125deg,#ffffff20,#ffffff08 55%,#ffffff13);--rim:1px solid #ffffff30;--light:inset 0 1px 1px #ffffff27,inset 0 -1px 1px #ffffff0e,0 14px 38px #09042533}
+*{box-sizing:border-box}
+body{font:16px -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;color:#fff;margin:0;background:radial-gradient(ellipse at 90% 0,#432775,transparent 55%),radial-gradient(ellipse at 0 70%,#25194b,transparent 55%),#0c0b1a;background-attachment:fixed;min-height:100svh}
+a,button{cursor:pointer;text-decoration:none;color:inherit;font-size:14px;font-family:inherit;font-weight:600;border:none;background:none}
+a,button,.grid a,#featured a{transition:transform .3s cubic-bezier(.2,.8,.25,1),background-color .3s,box-shadow .3s,border-color .3s}
+a:active,button:active{transform:scale(.96)}
+a:focus-visible,button:focus-visible{outline:3px solid #ffd5ac;outline-offset:4px}
+.glass,#featured a,article,.sheet,.grid a,dialog{background:var(--glass);border:var(--rim);box-shadow:var(--light);backdrop-filter:blur(24px) saturate(145%);-webkit-backdrop-filter:blur(24px) saturate(145%)}
+header,main,footer{width:min(89%,1220px);margin:auto}
+header,nav,.brand,footer,.actions,.pill{display:flex;align-items:center}
+header,footer{justify-content:space-between}
+header{height:auto;padding:clamp(22px,4vh,44px) 0;position:relative;z-index:2}
+.brand{gap:11px;font-size:21px;letter-spacing:-1px;font-weight:740}
+.brand svg{width:32px;filter:drop-shadow(0 0 14px #ae7cff66)}
+nav{border-radius:42px;gap:4px;padding:5px}
+nav a,nav button{border-radius:32px;padding:12px 22px;color:#eeeafc;font-size:14px}
+nav a[aria-current],nav a:hover,nav button:hover{background:#ffffff28;color:white;box-shadow:inset 0 1px 1px #ffffff38,0 3px 10px #17072b22}
+footer{font-size:13px;color:#ded7f3bd;padding:24px 0;margin:40px auto 0}
+dialog{background-color:#161027dc;border-radius:28px;max-width:min(490px,92vw);color:white;padding:30px}
+dialog::backdrop{background:#08051aa6;backdrop-filter:blur(9px)}
+dialog button.dismiss{float:right;font-size:24px}
+dialog p{line-height:1.6;color:#d9d3ec}
+body.landing{display:flex;flex-direction:column;isolation:isolate;background:#0c0922}
+#vista,.landing:before{position:fixed;inset:0;width:100%;height:100%;z-index:-2;image-rendering:pixelated}
+.landing:before{content:"";z-index:-1;background:linear-gradient(90deg,#090720ed 0%,#0b082398 33%,transparent 69%),linear-gradient(0deg,#070619a6,transparent 29%)}
+.landing main{padding:7vh 0 9vh;animation:lift .85s cubic-bezier(.22,1,.36,1) both}
+.landing footer{margin:0 auto;border:none}
+.eyebrow{font:650 12px ui-monospace,monospace;letter-spacing:.19em;color:#e2d1ff;display:flex;align-items:center;gap:14px}
+.eyebrow span{font-size:23px;color:#bc94ff}
+.landing h1{font-size:clamp(56px,7.2vw,103px);letter-spacing:-.078em;line-height:1.03;margin:22px 0;font-weight:750}
+.landing h1 span{color:#b992ff}
+.landing main p{font-size:clamp(17px,1.5vw,22px);letter-spacing:-.025em;color:#e3ddf1;line-height:1.55;margin:0}
+.actions{gap:14px;margin-top:36px}
+.pill{justify-content:center;gap:12px;padding:18px 26px;font-size:16px;border-radius:48px;letter-spacing:-.3px}
+.pill:first-child,.btn{background:linear-gradient(160deg,#b084ff,#844bec 65%,#733bef);box-shadow:inset 0 1px 2px #ffffff8c,0 12px 34px #6835db4d}
+.pill:hover,#motion:hover,.grid a:hover,#featured a:hover{transform:translateY(-4px);box-shadow:var(--light),0 6px 30px #b583ff3b;border-color:#ffffff8f}
+#motion{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;color:white}
+#motion:before{content:"";width:5px;height:14px;border-inline:3px solid;border-radius:1px}
+.still #motion:before{width:0;height:0;border:7px solid transparent;border-left:12px solid white;margin-left:10px}
+#directory{margin-top:16px}
+.grid a,.sheet{background-color:#19152c75}
+#featured{grid-template-columns:repeat(3,minmax(0,1fr));align-items:stretch}
+#featured a{border-radius:24px}
+#featured canvas{aspect-ratio:2.4;object-fit:cover}
+#featured span.btn{border-radius:50px}
+.intro{margin:52px 0 34px}
+.intro h1{margin:10px 0;font-size:clamp(44px,6vw,78px);letter-spacing:-.07em}
+#directory .row{margin-top:0}
+#directory .row h2{font-size:21px}
+@keyframes lift{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+@view-transition{navigation:auto}
+::view-transition-old(root),::view-transition-new(root){animation-duration:.35s}
+@media(max-width:860px){#featured{grid-template-columns:1fr 1fr}nav a,nav button{padding:10px 14px}}
+@media(max-width:749px){
+header,main,footer{width:90%}header{padding:20px 0}.brand{gap:6px;font-size:16px}.brand svg{width:23px}
+nav{gap:0;padding:4px}nav a,nav button{padding:10px 11px;font-size:13px}nav a:first-child{display:inline}nav button{display:none}
+.landing main{padding:clamp(32px,7vh,72px) 0 0;margin-top:0}.landing h1{font-size:12vw;margin:13px 0}.landing main p{font-size:16px}.landing:before{background:linear-gradient(#090923a8,#140d399f 37%,transparent 62%,transparent 79%,#07051ee6)}
+.eyebrow{font-size:10px}.actions{gap:10px;margin-top:22px}.pill{font-size:14px;padding:14px 16px;gap:8px}.landing footer{margin-top:auto}.intro{margin:30px 0}#featured{grid-template-columns:1fr}
+}
+@media(max-width:380px){.brand{font-size:0}nav a{padding:10px 14px}.pill{padding:13px 11px}}
+@media(max-height:540px){.landing main{padding:6px 0}.landing h1{margin:8px 0;font-size:46px}.actions{margin-top:12px}.landing footer{padding:8px 0}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after,::view-transition-old(root),::view-transition-new(root){animation:none!important;transition:none!important}}
+body.still main{animation:none}
+@media print{.sheet{box-shadow:none;background:white;color:black}}
+</style><body class="landing"><header id="home"><a class="brand" aria-label="Enrique Studio home" href="index.html"><svg width="35" height="34" viewBox="0 0 35 34" fill="#ac81ff"><path d="M8 2H35L31 9H4ZM4 13H28L24 20H0ZM4 24H30L26 31H0Z"/></svg>Enrique Studio</a><nav class="glass"><a href="index.html" aria-current="page">Home</a><a href="games.html">Games</a><a href="tools.html">Tools</a><button onclick="document.getElementById('about').showModal()">About</button></nav></header><canvas id="vista" aria-hidden="true"></canvas><main><div class="eyebrow"><span>✦</span>PLAY. CREATE. EXPLORE.</div><h1>Enrique Studio<span>.</span></h1><p>Indie games and creative tools.<br>Free to use, right in your browser.</p><div class="actions"><a class="pill glass" href="games.html"><svg width="23" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M8 5h8q4 0 5 6l1 6q0 5-5 0l-1-2H8l-1 2q-5 5-5 0l1-6q1-6 5-6Z"/><path d="M6 10h4M8 8v4m7-1h.1M18 9h.1"/></svg>Play games</a><a class="pill glass" href="tools.html"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="1" y="1" width="7" height="7" rx="2"/><rect x="12" y="1" width="7" height="7" rx="2"/><rect x="1" y="12" width="7" height="7" rx="2"/><rect x="12" y="12" width="7" height="7" rx="2"/></svg>Browse tools</a></div></main><footer><span>© Enrique Studio</span><button class="glass" id="motion" aria-label="Pause motion"></button></footer><dialog id="about"><button class="dismiss" aria-label="Close" onclick="this.parentNode.close()">×</button><h2>Enrique Studio</h2><p>Enrique’s independent studio for Malaysian street food games, arcade experiments and everyday browser tools.</p><a href="games.html">Games ↗</a> &nbsp; <a href="tools.html">Tools ↗</a></dialog><script>if(location.search.match(/[?&](tool|category)=/)||location.hash==='#directory')location.replace('tools.html'+location.search+location.hash)
+else if(['#gerai-rush','#pasar-malam-tycoon','#projects'].includes(location.hash))location.replace('games.html'+location.hash)
+const sky=document.querySelector('#vista'),ctx=sky.getContext('2d'),motion=document.querySelector('#motion'),pref=matchMedia('(prefers-reduced-motion: reduce)')
+let seed=112,w,h,sx,sy,horizon,r,frame=0,id,still,stars=[],glints=[],paused=pref.matches
+try{paused=JSON.parse(localStorage.getItem('es-still'))??paused}catch{}
+const rand=()=> (seed=seed*16807%2147483647)/2147483647
+function box(x,y,a,b,col){ctx.fillStyle=col;ctx.fillRect(Math.floor(x),Math.floor(y),Math.ceil(a),Math.ceil(b))}
+function gradient(y,z,...colors){let g=ctx.createLinearGradient(0,y,0,z);colors.forEach((c,i)=>g.addColorStop(i/(colors.length-1),c));return g}
+function pine(x,y,t,c){
+ box(x,y-t,Math.max(1,t/62),t+2,c)
+ for(let j=2;j<t*.94;j++){let width=(j*.11+t*.012)*(1-(j%(t/8))/(t/8)*.35)*(.62+rand()*.53);box(x-width,y-t+j,width*2,1,c)}
+}
+function paint(){
+ seed=112;stars=[];glints=[]
+ let mobile=innerWidth<750,scale=Math.max(1,innerHeight/650,innerWidth/1100)
+ w=sky.width=Math.round(innerWidth/scale);h=sky.height=Math.round(innerHeight/scale)
+ sx=Math.floor(w*(mobile?.64:.76));sy=Math.floor(h*(mobile?.68:.47));r=Math.max(20,Math.floor(Math.min(w*.14,h*(mobile?.094:.137))));horizon=Math.floor(sy+r*1.6)
+ box(0,0,w,h,gradient(0,horizon,'#080925','#211558','#7541b4','#ed74b2','#ffba96'))
+ let g=ctx.createRadialGradient(sx,sy,r*.5,sx,sy,r*3.8)
+ ;['#ffae79','#ff667588','#e74f9600'].forEach((v,i)=>g.addColorStop(i*.5,v));box(0,0,w,horizon,g)
+ for(let j=0;j<w*.85;j++){let x=rand()*w,y=rand()*sy*.97;box(x,y,1,1,'rgba(255,242,255,'+rand()*.83+')');if(j%22===0)stars.push([x,y,rand()*7])}
+ let sun=gradient(sy-r,sy+r,'#ffffc4','#ffdb97','#ff958d','#ff698c')
+ for(let i=-r;i<=r;i++){let l=Math.sqrt(r*r-i*i);if(i<r*.18||i%Math.max(4,Math.floor(r*.13))>i*.043)box(sx-l,sy+i,l*2,1,sun)}
+ for(let i=0;i<45;i++){let x=rand()*w,y=sy-r*.29+rand()*r*1.4;for(let j=0;j<6;j++)box(x+rand()*r,y+rand()*7,rand()*r,1,'#ffcfdb21')}
+ for(let k=0;k<4;k++){
+ let noise=0
+ for(let x=0;x<w;x++){
+ let t=Math.abs(x-sx)/r,a=Math.min(1.65,t*.59),height=(.73+.19*Math.sin(x/r*3+k*2)+.09*Math.sin(x/r*11+k))*a*r
+ noise=.92*noise+(rand()-.5)*3
+ let y=horizon-4-height*(1.05-k*.12)-noise+k*5
+ let col=['#a750a5','#723b99','#49287e','#2a1e61'][k]
+ box(x,y,1,horizon-y,col);if(k===3&&rand()<.36)pine(x,y+2,rand()*r*.13,col)
+ }}
+ box(0,horizon,w,h-horizon,gradient(horizon,h,'#ff988f','#9855af','#36236c','#100f34'))
+ for(let y=horizon;y<h;y++){let d=(y-horizon)/(h-horizon);for(let j=0;j<22;j++){let x=rand()*w;box(x,y,rand()*(8+40*d),1,rand()<.6?'#29145455':'#ffdcde24')}
+ for(let j=0;j<4;j++){let x=sx+(rand()-.5)*r*(1.2+d*2);box(x,y,rand()*r*.34,1,'#ffc8a876');if(rand()<.24)glints.push([x,y,rand()*8])}}
+ for(let k=0;k<3;k++){
+ let color=['#221853','#15103c','#090922'][k]
+ for(let x=0;x<w;x++){let u=Math.abs(x-sx)/r,edge=.48+k*.7
+ if(u<edge)continue
+ let y=horizon+(h-horizon)*(.09+k*.37)-Math.min(1,(u-edge)*.36)*r*(.45+k*.48)+Math.sin(x/r*6)*4
+ box(x,y,1,Math.max(0,h-y),color)
+ if(rand()<.17)pine(x,y,Math.min(1,(u-edge)*.51)*r*(.32+rand()*.75)*(k+1),color)
+ }}
+ still=document.createElement('canvas');still.width=w;still.height=h;still.getContext('2d').drawImage(sky,0,0);draw()
+}
+function draw(){
+ ctx.drawImage(still,0,0)
+ for(let [x,y,p] of stars){ctx.globalAlpha=.48+.43*Math.sin(frame*.032+p);box(x-1,y,3,1,'#fff');box(x,y-1,1,3,'#fff')}
+ for(let [x,y,p] of glints){ctx.globalAlpha=.46+.43*Math.sin(frame*.046+p);box(x+Math.sin(frame*.02+p)*6,y,10,1,'#fff8cd')}
+ let a=(frame%410)/64
+ if(a<1){for(let i=0;i<42;i++){ctx.globalAlpha=Math.sin(a*Math.PI)*(1-i/42);box(sx+r*(1.5-2*a)+i,sy*.21+a*r-i*.5,2,1,'#fff5ff')}}
+ ctx.globalAlpha=1
+}
+let last=0
+function animate(t){if(paused)return;if(t-last>32){last=t;frame++;draw()}id=requestAnimationFrame(animate)}
+function sync(){cancelAnimationFrame(id);motion.setAttribute('aria-label',paused?'Play motion':'Pause motion');motion.title=motion.getAttribute('aria-label');document.body.classList.toggle('still',paused);if(!paused)id=requestAnimationFrame(animate)}
+motion.onclick=()=>{paused=!paused;try{localStorage.setItem('es-still',JSON.stringify(paused))}catch{}sync()}
+paint();sync();addEventListener('resize',paint)
+</script></body></html>
