@@ -2,7 +2,7 @@
 
 **Play. Create. Explore.**
 
-Enrique Studio brings together three browser games and 122 tools. The animated sunset on the homepage leads to two separate libraries, so visitors can jump straight into a game or search for a tool.
+Enrique Studio brings together three browser games and 122 tools. The static sunset banner on the homepage leads to two separate libraries, so visitors can jump straight into a game or search for a tool.
 
 The site uses plain HTML, CSS and JavaScript. It runs on GitHub Pages without a build step, database or API keys.
 
@@ -10,9 +10,9 @@ The site uses plain HTML, CSS and JavaScript. It runs on GitHub Pages without a 
 
 | File | What it contains |
 | --- | --- |
-| [index.html](index.html) | The landing page, with a pixel-art sunset, frosted-glass navigation and a motion toggle that remembers your preference. |
+| [index.html](index.html) | A static sunset banner with links to Games and Tools. |
 | [games.html](games.html) | The arcade, including game controls and fullscreen support where available. |
-| [tools.html](tools.html) | An alphabetical directory with instant search, eight category filters and a shareable URL for each tool. |
+| [tools.html](tools.html) | Eight categories with alphabetical tool lists, global search and a shareable URL for each tool. |
 
 ### Games
 

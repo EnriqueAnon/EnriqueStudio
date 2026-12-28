@@ -118,6 +118,17 @@ nav{gap:0;padding:4px}nav a,nav button{padding:10px 11px;font-size:13px}nav a:fi
 @media(prefers-reduced-motion:reduce){*,*::before,*::after,::view-transition-old(root),::view-transition-new(root){animation:none!important;transition:none!important}}
 body.still main{animation:none}
 @media print{.sheet{box-shadow:none;background:white;color:black}}
+
+.choices,.results{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 38px}
+.choices a,.results a{padding:22px 6px;border-bottom:1px solid #ffffff24}
+.choices strong{font-size:21px;letter-spacing:-.6px}
+.choices p{margin:5px 0 0;font-size:14px;font-weight:400}
+.choices span,.results span{float:right;color:#c5aaff;font-size:14px}
+.results a{font-size:16px;padding:16px 4px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.results span{white-space:nowrap}
+.results .return{grid-column:1/-1;color:#cbb1ff}
+.choices a:hover,.results a:hover{color:#d3bbff;border-color:#ac80ff;transform:translateX(3px)}
+@media(max-width:740px){.choices,.results{grid-template-columns:1fr}.choices a{padding:16px 0}}
 </style><body class="library"><header id="home"><a class="brand" aria-label="Enrique Studio home" href="index.html"><svg width="35" height="34" viewBox="0 0 35 34" fill="#ac81ff"><path d="M8 2H35L31 9H4ZM4 13H28L24 20H0ZM4 24H30L26 31H0Z"/></svg>Enrique Studio</a><nav class="glass"><a href="index.html">Home</a><a href="games.html">Games</a><a href="tools.html" aria-current="page">Tools</a><button onclick="document.getElementById('about').showModal()">About</button></nav></header><main><div class="intro"><small>ENRIQUE TOOLBOX</small><h1>Tools</h1></div><div id="directory"></div><details><summary>How your data is handled</summary><p>Files are processed in your browser. Some tools load external software and model weights when you run them. Device voices may use network services. Avoid confidential inputs. Notes, trackers and game saves use this browser’s storage. Clearing site data removes them. Always check results before publishing or making financial decisions.</p></details></main><footer><span>© Enrique Studio</span><a href="#home">Back to top ↑</a></footer><dialog id="about"><button class="dismiss" aria-label="Close" onclick="this.parentNode.close()">×</button><h2>Enrique Studio</h2><p>Enrique’s independent studio for Malaysian street food games, arcade experiments and everyday browser tools.</p><a href="games.html">Games ↗</a> &nbsp; <a href="tools.html">Tools ↗</a></dialog><script>'use strict';
 const $=s=>document.querySelector(s), list=[], el=(tag,text)=>{let e=document.createElement(tag);if(text!=null)e.textContent=text;return e}, add=(p,e)=>{p.append(e);return e}, show=(v)=>add(out,el('pre',v)), btn=(t,f,p=out)=>{let b=add(p,el('button',t));b.type='button';b.onclick=async()=>{try{await f(b)}catch(e){show(e.message)}};return b}
 let cat='Business',out,form
@@ -363,20 +374,32 @@ function display(item){
  form.onsubmit=async e=>{e.preventDefault();out.replaceChildren();submit.disabled=true;let status=add(left,el('p','Working…'));try{await item.run(...controls.map(f=>f()))}catch(err){out.replaceChildren();show('Unable to finish. '+err.message)}finally{status.remove();if(!item.name.endsWith('recorder')||!out.querySelector('button'))submit.disabled=false;if(innerWidth<760)right.scrollIntoView({block:'start'})}}
  let related=add(area,el('div'));related.className='tags';list.filter(x=>x.cat===item.cat&&x!==item).slice(0,4).forEach(x=>link(related,x.name,'?tool='+x.id))
 }
-function directory(){list.sort((a,b)=>a.name.localeCompare(b.name))
- let top=add(area,el('div'));top.className='row';let title=add(top,el('h2','Toolbox')),search=add(top,el('input'));search.type='search';search.placeholder='Search tools…';search.setAttribute('aria-label','Search tools')
- let tags=add(area,el('div')),grid=add(area,el('div'));tags.className='tags';grid.className='grid'
- let active=categories.includes(params.get('category'))?params.get('category'):'All'
+function directory(){
+ list.sort((a,b)=>a.name.localeCompare(b.name))
+ const top=add(area,el('div'));top.className='row'
+ const heading=add(top,el('h2')),search=add(top,el('input'))
+ search.type='search';search.placeholder='Search all 122 tools…';search.setAttribute('aria-label','Search tools')
+ const choices=add(area,el('div'));choices.className='choices'
+ const descriptions=['','Invoices, pricing and stock','Salary, loans and local costs','PDFs, signatures and text','Images, colours and layouts','Audio, video and recording','Captions, posts and thumbnails','Timers, notes and planning','AI writing, speech and images']
+ const results=add(area,el('div'));results.className='results'
+ const category=categories.slice(1).find(c=>c===params.get('category'))
+ categories.slice(1).forEach((c,j)=>{
+ let a=link(choices,'','?category='+c)
+ add(a,el('strong',c));add(a,el('span',list.filter(x=>x.cat===c).length+'  →'));add(a,el('p',descriptions[j+1]))
+ })
  function render(){
- let q=search.value.toLowerCase().trim().split(/\s+/)
- let a=list.filter(x=>(active==='All'||x.cat===active)&&q.every(k=>(x.name+' '+x.cat+' '+x.tip+' '+x.fields.join(' ')).toLowerCase().includes(k)))
- grid.replaceChildren();title.textContent=a.length+' results'
- for(let b of tags.children)b.setAttribute('aria-pressed',b.textContent===active)
- if(!a.length)add(grid,el('p','No matches. Try All or a shorter search.'))
- for(let x of a){let card=link(grid,'','?tool='+x.id);let j=categories.indexOf(x.cat);card.style.setProperty('--tone',[0,253,29,345,174,217,298,87,45][j]);add(card,el('i',icons[j]));let d=add(card,el('div'));add(d,el('small',x.cat.toUpperCase()));add(d,el('strong',x.name));add(card,el('span','↗'))}
+ let q=search.value.toLowerCase().trim()
+ let overview=!q&&!category
+ choices.hidden=!overview;results.hidden=overview;results.replaceChildren()
+ heading.textContent=q?'Search results':category||'Browse by category'
+ if(overview)return
+ if(category)link(results,'← All categories','tools.html').className='return'
+ let matches=list.filter(x=>q?q.split(/\s+/).every(k=>(x.name+' '+x.cat+' '+descriptions[categories.indexOf(x.cat)]).toLowerCase().includes(k)):x.cat===category)
+ if(q){let exact=matches.filter(x=>q.split(/\s+/).every(k=>(x.name+' '+x.cat).toLowerCase().includes(k)));if(exact.length)matches=exact}
+ if(!matches.length)add(results,el('p','No matches. Try a shorter search or clear the search field.'))
+ for(let x of matches){let a=link(results,x.name,'?tool='+x.id);add(a,el('span',q?x.cat+'  ↗':'↗'))}
  }
- categories.forEach(t=>btn(t,()=>{active=t;search.value='';render()},tags));search.oninput=render;render()
- if(location.hash==='#directory')requestAnimationFrame(()=>area.scrollIntoView())
+ search.oninput=render;render()
 }
 if(selected)display(selected);else directory()
 </script></body></html>
