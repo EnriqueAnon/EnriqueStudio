@@ -6,8 +6,11 @@ Open games.html for the complete arcade. To publish, extract the ZIP and keep al
 
 On iPhone and iPad, use Safari’s Share menu and Add to Home Screen when available. On Android, use the browser’s Install or Add to Home screen action. In-app browsers may discard storage or block downloads. Choose the browser where you intend to keep playing before starting a run.
 
+## Kuala Lumpur Stories
+Open kl.html directly or games.html#kl-stories in the arcade. Episode 01 is a short story with 13 scenes, four endings, 12 fictionalised districts and three local saves. Use the stick or WASD. Tap a location to walk, then the gold button or E at the door. M opens the map. J opens the journal. The ticket at the flat is part of the main story. Saves are specific to the site and browser. Use the same hosted URL and browser to continue. Native offline files may run with limited or separate storage.
+
 ## Arcade
-Eight original games and 100 mini-games. The added titles are variants grouped into 20 rule families, five per family. Search by title or genre. Favourite games with the heart. Each mini-game has its own checkpoint, star count and stage number. Difficulty scales up to stage 10, then continues with repeatable rounds. Choose Pause to save and leave. Retry restarts the current stage. The 100 links range from games.html#play-1 to games.html#play-100.
+Nine original games and 100 mini-games. The added titles are variants grouped into 20 rule families, five per family. Search by title or genre. Favourite games with the heart. Each mini-game has its own checkpoint, star count and stage number. Difficulty scales up to stage 10, then continues with repeatable rounds. Choose Pause to save and leave. Retry restarts the current stage. The 100 links range from games.html#play-1 to games.html#play-100.
 
 Gerai Rush saves timed service and lifetime rank. Pasar Malam preserves open shifts. Neon Rush keeps driving checkpoints and best score. Lepak Fishing restores the active cast. RM10 to Millionaire awards time medals. Kampung Life tracks market rank. Last Train KL keeps endings. Mamak Empire rewards perfect shifts. Original save keys are preserved. Local saves are specific to the browser, storage partition and site origin. Private mode, browser cleanup and switching between local and hosted copies can hide or erase progress. No accounts, cloud saves or trusted online leaderboard.
 
