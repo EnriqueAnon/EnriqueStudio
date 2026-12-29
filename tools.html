@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#100b25"><title>Enrique Studio · Tools</title><style>
+<!DOCTYPE html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#100b25"><title>Enrique Studio · Tools</title><style>
 *{box-sizing:border-box}body{margin:0;background:#0c0b12;color:#faf9ff;font:16px Arial,sans-serif}main,header,footer{width:min(1160px,90%);margin:auto}header,nav,.row,footer,.brand{display:flex;align-items:center;justify-content:space-between;gap:16px}header{height:82px}.brand{font-size:21px;font-weight:750;letter-spacing:-1px;gap:10px}a,button{color:inherit;text-decoration:none;cursor:pointer;font:600 14px Arial;border:none;background:none}nav{gap:32px;color:#bbb7ca}nav a:hover,nav button:hover,em{color:#bb9aff}nav button{padding:0}.hero,article{position:relative;border-radius:22px;overflow:hidden;border:1px solid #302840;background:#171420}.hero{isolation:isolate;padding:76px 6%}.hero canvas,.hero:after{position:absolute;inset:0;width:100%;height:100%;z-index:-2}.hero:after{content:'';background:linear-gradient(90deg,#100d24fc,#130e29cf 32%,transparent 68%);z-index:-1}canvas{image-rendering:pixelated;display:block;width:100%}small{font:bold 12px monospace;letter-spacing:2px;color:#c3a5ff}h1{font-size:clamp(46px,6vw,82px);letter-spacing:-.07em;margin:18px 0 14px}em{font-style:normal}p{color:#c4bfd3;line-height:1.6;margin:8px 0 24px}.hero p{font-size:18px}.btn,select{display:inline-block;padding:15px 21px;background:#8651ef;border-radius:11px;color:white}.btn:hover{background:#9a70ff}.row{margin:42px 0 20px}h2{font-size:30px;letter-spacing:-1.3px;margin:0}.filters{display:flex;gap:6px}.filters button{padding:9px 17px;border-radius:30px;color:#bcb7cb}.filters .on{background:#37265a;color:#d9c5ff}section{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}article{border-radius:17px;transition:.2s}article:hover{border-color:#ab84ff;transform:translateY(-3px)}article div{padding:21px}article button{font-size:22px;letter-spacing:-.7px;padding:0;display:block;margin-top:10px;width:100%;text-align:left}article button:after{content:'';position:absolute;inset:0}article p{font-size:14px;margin-bottom:0}b{float:right;color:#b299ee}footer{margin:50px auto;padding-top:24px;border-top:1px solid #292633;color:#a49fb4;font-size:14px}dialog{background:#191624;color:white;border:1px solid #403550;border-radius:20px;padding:26px;width:min(520px,94%)}dialog::backdrop{background:#060410de}#close{float:right;font-size:24px}dialog canvas{border-radius:12px;touch-action:none}#panel{text-align:center}output{display:block;font:bold 64px monospace;margin:24px auto}.sw{width:33%;height:92px;text-shadow:0 1px 4px black;margin-bottom:20px}.btn{margin-right:5px}
 @media(max-width:740px){section{grid-template-columns:1fr}nav{gap:13px}.brand{font-size:17px}header{height:66px}.hero{padding:32px 6% 176px}.hero canvas{height:65%;top:auto;width:145%;left:-38%}.hero:after{background:linear-gradient(#100d24 35%,transparent 74%)}.hero p{font-size:15px;margin-bottom:14px}h1{font-size:11vw}.row{flex-wrap:wrap;margin-top:30px}h2{font-size:24px}.filters button{padding:8px 10px}nav a:first-child{display:none}}
 
@@ -129,7 +129,50 @@ body.still main{animation:none}
 .results .return{grid-column:1/-1;color:#cbb1ff}
 .choices a:hover,.results a:hover{color:#d3bbff;border-color:#ac80ff;transform:translateX(3px)}
 @media(max-width:740px){.choices,.results{grid-template-columns:1fr}.choices a{padding:16px 0}}
-</style><body class="library"><header id="home"><a class="brand" aria-label="Enrique Studio home" href="index.html"><svg width="35" height="34" viewBox="0 0 35 34" fill="#ac81ff"><path d="M8 2H35L31 9H4ZM4 13H28L24 20H0ZM4 24H30L26 31H0Z"/></svg>Enrique Studio</a><nav class="glass"><a href="index.html">Home</a><a href="games.html">Games</a><a href="tools.html" aria-current="page">Tools</a><button onclick="document.getElementById('about').showModal()">About</button></nav></header><main><div class="intro"><small>ENRIQUE TOOLBOX</small><h1>Tools</h1></div><div id="directory"></div><details><summary>How your data is handled</summary><p>Files are processed in your browser. Some tools load external software and model weights when you run them. Device voices may use network services. Avoid confidential inputs. Notes, trackers and game saves use this browser’s storage. Clearing site data removes them. Always check results before publishing or making financial decisions.</p></details></main><footer><span>© Enrique Studio</span><a href="#home">Back to top ↑</a></footer><dialog id="about"><button class="dismiss" aria-label="Close" onclick="this.parentNode.close()">×</button><h2>Enrique Studio</h2><p>Enrique’s independent studio for Malaysian street food games, arcade experiments and everyday browser tools.</p><a href="games.html">Games ↗</a> &nbsp; <a href="tools.html">Tools ↗</a></dialog><script>'use strict';
+
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{padding-left:env(safe-area-inset-left,0px);padding-right:env(safe-area-inset-right,0px);padding-bottom:env(safe-area-inset-bottom,0px);padding-top:env(safe-area-inset-top,0px)}
+a,button,summary{touch-action:manipulation}
+button,input,textarea,select{max-width:100%}
+dialog{max-height:90vh;max-height:90dvh;overflow:auto;overscroll-behavior:contain}
+nav a,nav button{display:inline-flex;align-items:center;justify-content:center;min-height:44px}
+@media(max-width:740px){
+header,main,footer{width:92%}
+header{height:auto;padding:10px 0;flex-wrap:wrap;gap:4px}
+nav{gap:4px}nav a,nav button{font-size:14px;padding:0 10px}
+.brand{min-height:44px;font-size:17px;gap:6px}
+.brand svg{width:25px}
+dialog{padding:16px}
+#close,.dismiss{min-width:44px;min-height:44px}
+}
+@media(max-width:500px){
+header{justify-content:center}nav{width:100%;justify-content:space-around;gap:0}
+nav a,nav button{padding:0 6px}
+}
+
+#player{height:100vh;height:100dvh;box-sizing:border-box;padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px)}
+#bar{flex:none;padding:0 3%}#bar a,#bar button{display:flex;align-items:center;min-height:44px}
+#player iframe{min-width:0;flex:1 1 0;width:100%;height:0}
+.sheet,.layout>*,#output,.results a,.choices a,.row>*{min-width:0;overflow-wrap:anywhere}
+#output canvas,#output img{height:auto}
+#output textarea{min-height:150px}
+#directory input[type=file]{padding:10px 6px}
+#directory button,#directory a,summary{min-height:44px}
+@media(max-width:860px){.layout{grid-template-columns:minmax(0,1fr)}.intro{margin:24px 0}.result{scroll-margin-top:14px}}
+@media(max-width:740px){
+#directory .row{display:grid;grid-template-columns:minmax(0,1fr);gap:12px}#directory .row input{width:100%}
+#directory .tags{gap:6px}.sheet{padding:16px}
+#directory textarea,#directory select,#directory input{font-size:16px;min-width:0}
+#featured{grid-template-columns:1fr}
+#featured a>*:not(canvas){margin-inline:16px}
+#featured span.btn{align-self:stretch;text-align:center}
+#featured p{margin-bottom:16px}
+#output .clock{font-size:clamp(30px,11vw,52px)}
+footer{gap:8px;flex-wrap:wrap}
+#panel button{min-height:44px}
+}
+@media(max-height:480px) and (orientation:landscape){dialog:has(#panel canvas){width:min(92vw,520px);padding:10px}#panel canvas{width:auto;max-width:100%;max-height:44vh;margin:auto}#desc{display:none}#panel p{margin:4px;font-size:13px}}
+[hidden]{display:none!important} @media(max-width:350px){nav{flex-wrap:wrap}.actions a{flex:1 1 100%}} @media(orientation:landscape) and (max-height:420px){.hero h1{font-size:clamp(26px,5vw,42px)}.hero .actions{gap:4px}.hero .actions a{padding-inline:7px}} </style><body class="library"><header id="home"><a class="brand" aria-label="Enrique Studio home" href="index.html"><svg width="35" height="34" viewBox="0 0 35 34" fill="#ac81ff"><path d="M8 2H35L31 9H4ZM4 13H28L24 20H0ZM4 24H30L26 31H0Z"/></svg>Enrique Studio</a><nav class="glass"><a href="index.html">Home</a><a href="games.html">Games</a><a href="tools.html" aria-current="page">Tools</a><button onclick="document.getElementById('about').showModal()">About</button></nav></header><main><div class="intro"><small>ENRIQUE TOOLBOX</small><h1>Tools</h1></div><div id="directory"></div><details><summary>How your data is handled</summary><p>Files are processed in your browser. Some tools load external software and model weights when you run them. Device voices may use network services. Avoid confidential inputs. Notes, trackers and game saves use this browser’s storage. Clearing site data removes them. Always check results before publishing or making financial decisions.</p></details></main><footer><span>© Enrique Studio</span><a href="#home">Back to top ↑</a></footer><dialog id="about"><button class="dismiss" aria-label="Close" onclick="this.parentNode.close()">×</button><h2>Enrique Studio</h2><p>Enrique’s independent studio for Malaysian street food games, arcade experiments and everyday browser tools.</p><a href="games.html">Games ↗</a> &nbsp; <a href="tools.html">Tools ↗</a></dialog><script>'use strict';
 const $=s=>document.querySelector(s), list=[], el=(tag,text)=>{let e=document.createElement(tag);if(text!=null)e.textContent=text;return e}, add=(p,e)=>{p.append(e);return e}, show=(v)=>add(out,el('pre',v)), btn=(t,f,p=out)=>{let b=add(p,el('button',t));b.type='button';b.onclick=async()=>{try{await f(b)}catch(e){show(e.message)}};return b}
 let cat='Business',out,form
 function tool(name,fields,run,tip='',action='Create',init){list.push({name,fields,run,tip,action,init,cat,id:name.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/-$/,'')})}
@@ -170,7 +213,7 @@ tool('BM English formal letter',['Language:Bahasa Melayu,English','*Sender and a
 cat='Productivity'
 const text='*Text',file='!Choose file',files='+Choose files'
 function store(k,v){localStorage.setItem('enrique-'+k,JSON.stringify(v))}
-function read(k,d){return JSON.parse(localStorage.getItem('enrique-'+k)||'null')??d}
+function read(k,d){try{return JSON.parse(localStorage.getItem('enrique-'+k)||'null')??d}catch{return d}}
 for(let [n,c,f] of [['Inventory tracker','Business','Item|Units|Unit cost'],['Expense tracker','Business','Date|Category|Amount'],['Content calendar','Social','Date|Channel|Post'],['Attendance tracker','Productivity','Date|Name|Present or absent'],['Habit tracker','Productivity','Date|Habit|Completed or missed'],['Digital planner','Productivity','Date|Time|Plan'],['Kanban board','Productivity','Task|Status:To do,Doing,Done']]){
  cat=c;let render=()=>{out.replaceChildren();let a=read(n,[]);if(!a.length)return show('No entries yet.')
  let board=n==='Kanban board'
@@ -300,7 +343,7 @@ save(new Blob([await ff.readFile(dest)]),dest);progress.textContent='Export read
 }finally{ff.terminate();urls.forEach(u=>URL.revokeObjectURL(u))}
 },'Downloads FFmpeg on first use. Short clips work best. Processing uses device memory.','Convert')}
 for(let n of ['Voice recorder','Screen recorder'])tool(n,[],async()=>{
-let voice=n==='Voice recorder',stream=await (voice?navigator.mediaDevices.getUserMedia({audio:true}):navigator.mediaDevices.getDisplayMedia({video:true,audio:true})),parts=[]
+let voice=n==='Voice recorder';if(!navigator.mediaDevices?.[voice?'getUserMedia':'getDisplayMedia']||!window.MediaRecorder)throw Error(voice?'Microphone recording is unavailable here. Try HTTPS in an updated browser.':'Screen sharing is unavailable here. Use your device’s built-in screen recorder.');let stream=await (voice?navigator.mediaDevices.getUserMedia({audio:true}):navigator.mediaDevices.getDisplayMedia({video:true,audio:true})),parts=[]
 try{let r=new MediaRecorder(stream);r.ondataavailable=e=>parts.push(e.data)
 let stop=btn('Stop recording',()=>{if(r.state!=='inactive')r.stop()});stream.getTracks()[0].onended=()=>stop.click()
 r.onstop=()=>{stream.getTracks().forEach(t=>t.stop());stop.remove();form.querySelector('button').disabled=false;let data=new Blob(parts,{type:r.mimeType});let p=add(out,el(voice?'audio':'video'));p.controls=true;p.src=URL.createObjectURL(data);save(data,'recording.'+(r.mimeType.includes('mp4')?'mp4':'webm'))}
@@ -371,7 +414,7 @@ function display(item){
  let submit=add(form,el('button',item.action+'  →'));submit.className='btn'
  let right=add(layout,el('div'));right.className='sheet result';add(right,el('small','OUTPUT'));out=add(right,el('div'));out.id='output';out.setAttribute('aria-live','polite')
  if(item.init){try{item.init();if(!out.children.length)show('Ready.')}catch{show('Browser storage unavailable.')}}else show('Your result will appear here.')
- form.onsubmit=async e=>{e.preventDefault();out.replaceChildren();submit.disabled=true;let status=add(left,el('p','Working…'));try{await item.run(...controls.map(f=>f()))}catch(err){out.replaceChildren();show('Unable to finish. '+err.message)}finally{status.remove();if(!item.name.endsWith('recorder')||!out.querySelector('button'))submit.disabled=false;if(innerWidth<760)right.scrollIntoView({block:'start'})}}
+ form.onsubmit=async e=>{e.preventDefault();document.activeElement?.blur();out.replaceChildren();submit.disabled=true;let status=add(left,el('p','Working…'));try{await item.run(...controls.map(f=>f()))}catch(err){out.replaceChildren();show('Unable to finish. '+err.message)}finally{status.remove();if(!item.name.endsWith('recorder')||!out.querySelector('button'))submit.disabled=false;if(innerWidth<760)right.scrollIntoView({block:'start'})}}
  let related=add(area,el('div'));related.className='tags';list.filter(x=>x.cat===item.cat&&x!==item).slice(0,4).forEach(x=>link(related,x.name,'?tool='+x.id))
 }
 function directory(){
