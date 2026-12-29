@@ -1,4 +1,4 @@
-<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Lepak Fishing · Enrique Studio</title>
+<!doctype html><html lang=en><meta name="author" content="Enrique"><meta name="referrer" content="no-referrer"><meta name="theme-color" content="#101328"><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Lepak Fishing · Enrique Studio</title>
 <style>
 *{box-sizing:border-box}body{margin:0;color:#fff;background:#10213c;font:15px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color-scheme:dark}button{color:inherit;font:inherit;font-weight:650;cursor:pointer;touch-action:manipulation;min-height:46px;border:1px solid #ffffff32;background:#ffffff14;border-radius:19px;padding:8px 13px;transition:transform .16s}button:active{transform:scale(.96)}button:disabled{opacity:.55;cursor:default}button:focus-visible{outline:3px solid gold}#lake{position:fixed;inset:0;width:100%;height:100%;image-rendering:pixelated}main{position:relative;margin:auto;width:min(100%,880px);height:100vh;height:100dvh;min-height:430px;padding: max(12px,env(safe-area-inset-top)) 12px max(12px,env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:9px;background:linear-gradient(#08102955,transparent 26%,transparent 58%,#05122655)}
 .glass,dialog{background:linear-gradient(145deg,#253351cb,#0d1934d9);backdrop-filter:blur(18px) saturate(145%);-webkit-backdrop-filter:blur(18px) saturate(145%);border:1px solid #fff4;box-shadow:inset 0 1px #fff2,0 8px 26px #07142d36;border-radius:24px}
@@ -95,7 +95,7 @@ function scene(t){
 function state(p,title,hint,label){
  phase=p;elapsed=0;hold=false;$('#cue').textContent=title;$('#tip').textContent=hint;act.textContent=label;$('#bars').hidden=p!=='fight'
 }
-function ready(){tension=gain=0;state('ready','Lepak Fishing',s.bait?'Glow bait · '+s.bait+' casts left':'Tap to cast. Watch for the bite!','Cast line')}
+function ready(){s.cast=null;save();hold=auto=false;tension=gain=0;state('ready','Lepak Fishing',s.bait?'Glow bait · '+s.bait+' casts left':'Tap to cast. Watch for the bite!','Cast line')}
 function action(){
  if(panel.open)return
  if(phase==='ready'){
@@ -105,8 +105,8 @@ function action(){
  if(s.total===0)tier=1
  target=s.spot*9+tier
  if(s.bait)s.bait--
- save();state('wait','Line in the water','Wait for the splash, then tap Hook.','Cancel cast')
- }else if(phase==='wait')ready()
+ state('wait','Line in the water','Wait for the splash, then tap Hook.','Cancel cast');keepCast()
+ }else if(phase==='wait'){ready();save()}
  else if(phase==='bite'){fx(360);tension=15;gain=10;state('fight','Fish on!',s.assist?'Assisted reel · tap once to bring it in':'Hold to reel. Lift your finger to cool the line.',s.assist?'Reel automatically':'Hold to reel');meters()}
  else if(phase==='fight'&&s.assist)auto=true
 }
@@ -121,7 +121,7 @@ const rarity=id=>['Common','Common','Common','Uncommon','Uncommon','Uncommon','R
 function caught(){
  let tier=target%9,kg=+((.2+Math.random()*1.8)*(1+tier*tier/6)).toFixed(2),price=Math.round(4+kg*3+tier*2+s.spot*6),first=!s.book[target],xp=25+tier*3+(first?25:0),before=lv()
  resetDay();s.total++;s.daily++;s.xp+=xp;s.largest=Math.max(s.largest,kg);s.book[target]=Math.max(s.book[target]||0,kg);s.bag.push({id:target,kg,price})
- fx(770,.28);save();ready()
+ s.cast=null;fx(770,.28);save();ready()
  showPanel('Catch landed', '<center><canvas id="prize" width="70" height="35" style="width:46%;image-rendering:pixelated"></canvas><div class="tag">'+(first?'New discovery · ':'')+rarity(target)+'</div><h2>'+fish[target]+'</h2><p>'+kg+' kg &nbsp; · &nbsp; RM '+price+' &nbsp; · &nbsp; +'+xp+' XP</p>'+(lv()>before?'<p>Level '+lv()+' reached! '+(places[levels.indexOf(lv())]||'')+'</p>':'')+'<small>Added to your aquarium record.</small><p><button data-go="sell">Sell · RM '+price+'</button> <button class="mint" data-go="back">Keep in bag</button></p></center>')
  sprite($('#prize').getContext('2d'),target,0,0,5)
 }
@@ -184,5 +184,11 @@ function loop(now){
  let ids=Object.keys(s.book);if(!ids.length){ctx.fillStyle='white';ctx.fillText('Land a fish to fill your aquarium',27,37)}
  ids.slice(0,10).forEach((id,i)=>sprite(ctx,+id,((motion?now*.013:0)+i*53)%232-30,5+i*19%53,2))}
  }requestAnimationFrame(loop)}
-resetDay();save();ready();requestAnimationFrame(loop)
+resetDay();if(!s.cast)ready()
+  const keepCast=()=>{s.cast=phase==='ready'?null:{phase,elapsed,wait,tension,gain,target,time};save()}
+  window.addEventListener('pagehide',keepCast)
+  document.addEventListener('visibilitychange',()=>{hold=false;keepCast()})
+  if(s.cast){let run=s.cast;({time,wait,tension,gain,target}=run);if(run.phase==='fight'){state('fight','Fish on!',s.assist?'Tap to reel':'Lift to cool the line',s.assist?'Reel automatically':'Hold to reel');meters()}else state('wait','Resuming cast','Watch for the bite','Cancel cast');elapsed=run.phase==='wait'?run.elapsed:0}
+  setInterval(()=>{if(phase!=='ready'||s.cast)keepCast()},1300)
+  requestAnimationFrame(loop)
 </script></html>

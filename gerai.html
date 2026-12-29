@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="en"><meta name="author" content="Enrique"><meta name="referrer" content="no-referrer"><meta name="theme-color" content="#101328">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#172b25">
+  <meta name="description" content="Gerai Rush - a fast and fun Malaysian street-food mini game.">
+  <title>Gerai Rush - Lunch Hour</title>
+  <style>
+    :root {
+      --ink: #172b25;
+      --muted: #718078;
+      --cream: #fff9ed;
+      --paper: #fffdf8;
+      --line: #eadfcb;
+      --orange: #ef8b42;
+      --yellow: #f4c75e;
+      --green: #36745a;
+      --red: #d95f4f;
+      --shadow: 0 18px 50px rgba(39, 49, 39, .12);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      padding: 28px 16px 40px;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 12% 8%, rgba(244,199,94,.25), transparent 25%),
+        radial-gradient(circle at 90% 88%, rgba(239,139,66,.16), transparent 24%),
+        #f5eddd;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    button { font: inherit; }
+    .shell { width: min(100%, 1050px); margin: 0 auto; }
+    .topline { display:flex; justify-content:space-between; align-items:center; gap:12px; margin-bottom:18px; }
+    .brand { display:flex; align-items:center; gap:12px; }
+    .brand-mark {
+      width:48px; height:48px; border-radius:15px; display:grid; place-items:center;
+      color:#fff; background:var(--ink); font-weight:950; font-size:18px; letter-spacing:-1px;
+      box-shadow: 0 7px 18px rgba(23,43,37,.2);
+    }
+    .brand-name { font-size:17px; font-weight:950; letter-spacing:.07em; text-transform:uppercase; }
+    .brand-sub { color:var(--muted); font-size:11px; font-weight:750; letter-spacing:.16em; text-transform:uppercase; margin-top:2px; }
+    .made-in { color:#6b786e; border:1px solid #d9d0bd; border-radius:999px; padding:8px 12px; font-size:11px; font-weight:850; letter-spacing:.1em; text-transform:uppercase; background:rgba(255,253,248,.55); }
+    .hero { margin: 10px 0 22px; }
+    .eyebrow { color:var(--green); font-size:11px; font-weight:900; letter-spacing:.2em; text-transform:uppercase; }
+    h1 { font-size:clamp(32px, 6vw, 58px); line-height:.98; letter-spacing:-.055em; margin:9px 0 10px; }
+    h1 span { color:var(--orange); }
+    .hero p { color:#65736a; max-width:570px; line-height:1.6; margin:0; font-size:14px; }
+    .layout { display:grid; grid-template-columns:minmax(0, 1.55fr) minmax(260px, .8fr); gap:18px; align-items:start; }
+    .panel { background:var(--paper); border:1px solid rgba(234,223,203,.9); border-radius:24px; box-shadow:var(--shadow); overflow:hidden; }
+    .play-panel { padding:20px; }
+    .stats { display:grid; grid-template-columns:repeat(3,1fr); gap:9px; margin-bottom:16px; }
+    .stat { background:#f7f1e5; border:1px solid #eee4d2; border-radius:15px; padding:11px 13px; }
+    .stat-label { color:#7c887e; font-size:10px; font-weight:900; letter-spacing:.13em; text-transform:uppercase; }
+    .stat-value { font-size:25px; line-height:1.1; font-weight:950; margin-top:4px; font-variant-numeric:tabular-nums; }
+    .stat-value small { font-size:12px; color:#7b877d; }
+    .order-card { position:relative; border-radius:20px; background:var(--ink); color:#fffaf0; padding:19px; min-height:220px; overflow:hidden; }
+    .order-card:after { content:""; position:absolute; width:190px; height:190px; border:1px solid rgba(255,255,255,.1); border-radius:50%; right:-68px; top:-88px; box-shadow:0 0 0 22px rgba(255,255,255,.025),0 0 0 46px rgba(255,255,255,.02); }
+    .order-top { display:flex; justify-content:space-between; align-items:center; gap:10px; position:relative; z-index:1; }
+    .customer { display:flex; align-items:center; gap:10px; }
+    .avatar { width:40px; height:40px; border-radius:13px; display:grid; place-items:center; color:var(--ink); background:var(--yellow); font-weight:950; font-size:15px; }
+    .customer-name { font-size:13px; font-weight:850; }
+    .customer-label { color:#b8c5bb; font-size:10px; margin-top:2px; letter-spacing:.08em; text-transform:uppercase; }
+    .tag { border-radius:999px; padding:7px 10px; color:#312b1d; background:var(--yellow); font-size:9px; font-weight:950; letter-spacing:.12em; text-transform:uppercase; }
+    .order-copy { position:relative; z-index:1; margin-top:18px; }
+    .order-copy .small { color:#c0c9bf; font-size:10px; font-weight:850; letter-spacing:.18em; text-transform:uppercase; }
+    .order-name { font-size:clamp(26px,4vw,36px); font-weight:950; letter-spacing:-.04em; margin-top:4px; }
+    .order-note { color:#c1cbc1; font-size:12px; margin-top:3px; }
+    .patience-row { position:relative; z-index:1; display:flex; justify-content:space-between; gap:10px; color:#d5ded4; font-size:10px; font-weight:800; letter-spacing:.08em; text-transform:uppercase; margin-top:17px; }
+    .bar { height:8px; background:rgba(255,255,255,.15); border-radius:99px; overflow:hidden; margin-top:7px; position:relative; z-index:1; }
+    .bar-fill { height:100%; width:100%; border-radius:99px; background:var(--yellow); transition:width .12s linear, background .2s; }
+    .section-heading { display:flex; justify-content:space-between; align-items:end; gap:10px; margin:19px 1px 10px; }
+    .section-heading h2 { font-size:13px; letter-spacing:.13em; text-transform:uppercase; margin:0; }
+    .section-heading span { color:#8a948a; font-size:10px; font-weight:800; }
+    .menu-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:9px; }
+    .food-btn { cursor:pointer; text-align:left; display:flex; justify-content:space-between; align-items:center; gap:10px; border:1px solid #e8decc; border-radius:15px; background:#fffdf8; padding:13px 14px; color:var(--ink); transition:transform .12s, border-color .12s, background .12s, box-shadow .12s; min-height:62px; }
+    .food-btn:hover:not(:disabled) { transform:translateY(-2px); border-color:var(--orange); box-shadow:0 7px 16px rgba(239,139,66,.12); }
+    .food-btn:active:not(:disabled) { transform:scale(.98); }
+    .food-btn:disabled { opacity:.48; cursor:not-allowed; }
+    .food-name { font-size:13px; font-weight:900; }
+    .food-price { color:#78847a; font-size:11px; font-weight:850; white-space:nowrap; }
+    .message { min-height:40px; display:flex; align-items:center; justify-content:center; text-align:center; margin-top:12px; border-radius:12px; background:#f7f1e5; color:#69776d; font-size:12px; font-weight:800; padding:9px 12px; }
+    .message.good { color:#286b4b; background:#e8f3e9; }
+    .message.bad { color:#a94437; background:#faeae5; }
+    .start-row { display:flex; gap:9px; margin-top:12px; }
+    .primary-btn, .secondary-btn { border:0; border-radius:13px; padding:13px 17px; font-weight:950; cursor:pointer; transition:transform .12s, filter .12s; }
+    .primary-btn { background:var(--orange); color:#fff; flex:1; box-shadow:0 7px 15px rgba(239,139,66,.2); }
+    .secondary-btn { background:#f2eadb; color:var(--ink); }
+    .primary-btn:hover, .secondary-btn:hover { filter:brightness(1.03); transform:translateY(-1px); }
+    .primary-btn:active, .secondary-btn:active { transform:scale(.98); }
+    .side-panel { padding:20px; }
+    .side-title { font-size:13px; font-weight:950; letter-spacing:.13em; text-transform:uppercase; margin:0 0 13px; }
+    .menu-list { display:grid; gap:9px; }
+    .menu-line { display:flex; justify-content:space-between; gap:10px; padding-bottom:9px; border-bottom:1px dashed #e8decc; font-size:12px; }
+    .menu-line span:first-child { font-weight:800; }
+    .menu-line span:last-child { color:#7d897e; font-weight:800; }
+    .side-divider { border:0; border-top:1px solid #eee5d5; margin:19px 0; }
+    .how-list { display:grid; gap:11px; }
+    .how-item { display:flex; gap:10px; align-items:flex-start; color:#68766c; font-size:12px; line-height:1.5; }
+    .how-num { width:22px; height:22px; border-radius:8px; flex:0 0 22px; display:grid; place-items:center; color:#fff; background:var(--green); font-size:10px; font-weight:950; }
+    .tip { margin-top:16px; border-radius:14px; padding:13px; background:#fff3d8; color:#765a25; font-size:11px; line-height:1.55; }
+    .tip strong { color:#5b4216; }
+    .footer { text-align:center; color:#879187; font-size:10px; margin-top:19px; letter-spacing:.08em; }
+    .overlay { position:absolute; inset:0; z-index:5; display:grid; place-items:center; padding:18px; background:rgba(23,43,37,.78); backdrop-filter:blur(5px); border-radius:20px; }
+    .overlay[hidden] { display:none; }
+    .overlay-card { width:min(100%,360px); text-align:center; border-radius:20px; padding:24px; background:var(--cream); color:var(--ink); box-shadow:0 20px 60px rgba(0,0,0,.22); }
+    .overlay-kicker { color:var(--green); font-size:10px; font-weight:950; letter-spacing:.18em; text-transform:uppercase; }
+    .overlay-card h2 { font-size:27px; letter-spacing:-.04em; margin:8px 0; }
+    .overlay-card p { color:#718078; font-size:12px; line-height:1.6; margin:0 0 16px; }
+    .overlay-score { font-size:40px; font-weight:950; margin:5px 0 15px; }
+    .game-wrap { position:relative; }
+    @media (max-width:760px) {
+      body { padding:18px 12px 28px; }
+      .layout { grid-template-columns:1fr; }
+      .side-panel { order:2; }
+      .play-panel { padding:14px; }
+      .side-panel { padding:17px; }
+      .made-in { font-size:9px; padding:7px 9px; }
+    }
+    @media (max-width:390px) {
+      .stats { gap:6px; }
+      .stat { padding:9px; }
+      .stat-value { font-size:21px; }
+      .menu-grid { gap:7px; }
+      .food-btn { padding:11px 10px; }
+      .food-name { font-size:12px; }
+    }
+  
+html{-webkit-text-size-adjust:100%}button{touch-action:manipulation}
+.layout>*,.panel,.stats>*,.menu-item>*,.right-col,.left-col,.brand,.panel-head>*{min-width:0;overflow-wrap:anywhere}
+@media(max-width:760px){.layout{grid-template-columns:minmax(0,1fr)}.topline,.topbar,.panel-head,.shift-card,.stock-actions{flex-wrap:wrap}button{min-height:44px}}
+
+.overlay{overflow:auto;align-items:safe center}
+@media(max-width:760px),(max-height:500px){
+.play-panel{padding:10px}.order-card{padding:12px;min-height:0}.order-copy{margin-top:8px}.order-name{font-size:23px}.patience-row{margin-top:8px}
+.stats{margin-bottom:8px;gap:5px}.stat{padding:7px}.stat-value{font-size:20px}.stat-label{font-size:9px}
+.food-btn{min-height:46px;gap:4px;padding:8px;flex-wrap:wrap}.food-name{font-size:13px}.food-price{font-size:10px}
+.menu-grid{gap:6px}.section-heading{margin:8px 0;flex-wrap:wrap}
+.game-wrap:has(.overlay:not([hidden])){min-height:270px}
+.overlay{padding:8px}.overlay-card{padding:13px}.overlay-card h2{font-size:21px}
+}
+@media(max-width:370px){.food-price,.made-in{display:none}.customer-label{font-size:10px}.tag{padding:5px}.avatar{width:30px;height:30px}.food-btn{justify-content:center}}
+@media(max-height:480px) and (min-width:520px){.layout{grid-template-columns:minmax(0,1fr)}.play-panel{display:grid;grid-template-columns:1fr 1fr;gap:6px}.stats,.message,.play-panel>div:last-child{grid-column:1/-1}.play-panel .section-heading{display:none}.menu-grid{align-content:center}}
+</style>
+</head>
+<body>
+  <main class="shell">
+    <header class="topline">
+      <div class="brand">
+        <div class="brand-mark">GR</div>
+        <div>
+          <div class="brand-name">Gerai Rush</div>
+          <div class="brand-sub">Lunch Hour Challenge</div>
+        </div>
+      </div>
+      <div class="made-in">A Malaysian mini game</div>
+    </header>
+
+    <section class="hero">
+      <div class="eyebrow">One stall. One lunch rush. 60 seconds.</div>
+      <h1>Can you handle<br>the <span>lunch rush?</span></h1>
+      <p>Customers are hungry and your gerai is busy. Match each order before their patience runs out. Build a combo and chase the high score.</p>
+    </section>
+
+    <section class="layout">
+      <div class="panel play-panel">
+        <div class="stats">
+          <div class="stat"><div class="stat-label">Score</div><div class="stat-value" id="score">0</div></div>
+          <div class="stat"><div class="stat-label">Time left</div><div class="stat-value"><span id="time">60</span><small> sec</small></div></div>
+          <div class="stat"><div class="stat-label">Combo</div><div class="stat-value" id="combo">x0</div></div>
+        </div>
+
+        <div class="game-wrap">
+          <div class="order-card">
+            <div class="order-top">
+              <div class="customer">
+                <div class="avatar" id="avatar">A</div>
+                <div><div class="customer-name" id="customerName">Waiting for customer</div><div class="customer-label" id="customerLabel">Your next order</div></div>
+              </div>
+              <div class="tag" id="customerTag">READY?</div>
+            </div>
+            <div class="order-copy">
+              <div class="small">Customer order</div>
+              <div class="order-name" id="orderName">Start your stall</div>
+              <div class="order-note" id="orderNote">Tap the matching menu item below.</div>
+            </div>
+            <div class="patience-row"><span>Customer patience</span><span id="patienceText">Ready when you are</span></div>
+            <div class="bar"><div class="bar-fill" id="patienceBar" style="width:100%"></div></div>
+          </div>
+          <div class="overlay" id="overlay">
+            <div class="overlay-card">
+              <div class="overlay-kicker" id="overlayKicker">Welcome to the gerai</div>
+              <h2 id="overlayTitle">Ready for the rush?</h2>
+              <p id="overlayText">Serve as many customers as you can in 60 seconds. Correct orders earn points. VIP customers give bonus points.</p>
+              <div class="overlay-score" id="overlayScore" hidden>0</div>
+              <button class="primary-btn" id="overlayButton">Open the stall</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="section-heading"><h2>Your menu</h2><span>Tap the correct order</span></div>
+        <div class="menu-grid">
+          <button class="food-btn" data-food="Nasi Lemak" disabled><span class="food-name">Nasi Lemak</span><span class="food-price">RM 6</span></button>
+          <button class="food-btn" data-food="Roti Canai" disabled><span class="food-name">Roti Canai</span><span class="food-price">RM 3</span></button>
+          <button class="food-btn" data-food="Teh Tarik" disabled><span class="food-name">Teh Tarik</span><span class="food-price">RM 2.50</span></button>
+          <button class="food-btn" data-food="Mee Goreng" disabled><span class="food-name">Mee Goreng</span><span class="food-price">RM 7</span></button>
+          <button class="food-btn" data-food="Satay" disabled><span class="food-name">Satay</span><span class="food-price">RM 8</span></button>
+          <button class="food-btn" data-food="Cendol" disabled><span class="food-name">Cendol</span><span class="food-price">RM 4</span></button>
+        </div>
+        <div class="message" id="message" aria-live="polite">Press "Open the stall" when you're ready.</div>
+        <div class="start-row">
+          <button class="secondary-btn" id="resetButton">Reset</button>
+          <button class="primary-btn" id="startButton">Start game</button>
+        </div>
+      </div>
+
+      <aside class="panel side-panel">
+        <h2 class="side-title">Today's menu</h2>
+        <div class="menu-list">
+          <div class="menu-line"><span>Nasi Lemak</span><span>RM 6.00</span></div>
+          <div class="menu-line"><span>Roti Canai</span><span>RM 3.00</span></div>
+          <div class="menu-line"><span>Teh Tarik</span><span>RM 2.50</span></div>
+          <div class="menu-line"><span>Mee Goreng</span><span>RM 7.00</span></div>
+          <div class="menu-line"><span>Satay</span><span>RM 8.00</span></div>
+          <div class="menu-line"><span>Cendol</span><span>RM 4.00</span></div>
+        </div>
+        <hr class="side-divider">
+        <h2 class="side-title">How to play</h2>
+        <div class="how-list">
+          <div class="how-item"><span class="how-num">1</span><span>Read the customer's order carefully.</span></div>
+          <div class="how-item"><span class="how-num">2</span><span>Tap the matching food or drink from your menu.</span></div>
+          <div class="how-item"><span class="how-num">3</span><span>Serve before the patience bar runs out.</span></div>
+          <div class="how-item"><span class="how-num">4</span><span>Keep your streak alive to earn bigger combo points.</span></div>
+        </div>
+        <div class="tip"><strong>Boss tip:</strong> VIP customers are worth extra points. But they are just as impatient. Don't keep them waiting!</div>
+        <hr class="side-divider">
+        <div class="menu-line"><span>Your best score</span><strong id="bestScore">0</strong></div>
+      </aside>
+    </section>
+    <div class="footer">GERAI RUSH / A SMALL GAME WITH A BIG MALAYSIAN APPETITE</div>
+  </main>
+
+  <script>
+    const menu = ["Nasi Lemak", "Roti Canai", "Teh Tarik", "Mee Goreng", "Satay", "Cendol"];
+    const names = ["Aina", "Amir", "Kumar", "Mei Ling", "Farah", "Hafiz", "Suresh", "Siti", "Daniel", "Nadia", "Jason", "Izzah"];
+    const $ = (id) => document.getElementById(id);
+    const foodButtons = [...document.querySelectorAll("[data-food]")];
+    let score = 0, combo = 0, timeLeft = 60, patience = 8, maxPatience = 8;
+    let currentOrder = null, playing = false, timer = null, customerNumber = 0, served = 0, missed = 0;
+    let best = 0;
+    try { best = Number(localStorage.getItem("geraiRushBest") || 0); } catch (e) {}
+    $("bestScore").textContent = best;
+
+    function setMessage(text, type = "") {
+      const box = $("message");
+      box.textContent = text;
+      box.className = "message" + (type ? " " + type : "");
+    }
+    function updateStats() {
+      $("score").textContent = score;
+      $("combo").textContent = "x" + combo;
+      $("time").textContent = Math.max(0, Math.ceil(timeLeft));
+      const pct = Math.max(0, Math.min(100, (patience / maxPatience) * 100));
+      $("patienceBar").style.width = pct + "%";
+      $("patienceBar").style.background = pct < 30 ? "#e36b55" : pct < 60 ? "#efaa50" : "#f4c75e";
+      $("patienceText").textContent = playing ? patience.toFixed(1) + " sec" : "Ready when you are";
+    }
+    function newOrder() {
+      customerNumber++;
+      const item = menu[Math.floor(Math.random() * menu.length)];
+      const name = names[Math.floor(Math.random() * names.length)];
+      const vip = Math.random() < 0.18;
+      maxPatience = Math.max(4.6, 8 - Math.floor(score / 45) * 0.35);
+      patience = maxPatience;
+      currentOrder = { item, name, vip };
+      $("avatar").textContent = name.charAt(0).toUpperCase();
+      $("customerName").textContent = name + "  /  Customer #" + customerNumber;
+      $("customerLabel").textContent = vip ? "Special guest" : "Hungry customer";
+      $("customerTag").textContent = vip ? "VIP +5 BONUS" : "REGULAR";
+      $("customerTag").style.background = vip ? "#f4c75e" : "#dce9dc";
+      $("orderName").textContent = item;
+      $("orderNote").textContent = vip ? "VIP order - serve this one for bonus points!" : "Tap the matching item from your menu.";
+      updateStats();
+    }
+    function setControls(enabled) { foodButtons.forEach((button) => button.disabled = !enabled); }
+    let resume=null
+    function checkpoint(){try{if(playing)localStorage.setItem('es.rush',JSON.stringify({score,combo,timeLeft,patience,maxPatience,currentOrder,customerNumber,served,missed}));else localStorage.removeItem('es.rush')}catch{}}
+    window.addEventListener('pagehide',checkpoint)
+    document.addEventListener('visibilitychange',checkpoint)
+    function startGame() {
+      if (timer) clearInterval(timer);
+      score = 0; combo = 0; timeLeft = 60; customerNumber = 0; served = 0; missed = 0;
+      playing = true;
+      setControls(true);
+      $("startButton").textContent = "Restart game";
+      $("overlay").hidden = true;
+      if(innerWidth<=760||innerHeight<=500)requestAnimationFrame(()=>document.querySelector('.play-panel').scrollIntoView({block:'start'}));
+      if(resume){
+        ;({score,combo,timeLeft,patience,maxPatience,currentOrder,customerNumber,served,missed}=resume)
+        resume=null
+        $('avatar').textContent=currentOrder.name[0]
+        $('customerName').textContent=currentOrder.name+' / Customer #'+customerNumber
+        $('orderName').textContent=currentOrder.item
+        $('customerTag').textContent=currentOrder.vip?'VIP +5 BONUS':'REGULAR'
+        $('orderNote').textContent='Tap the matching item below.'
+      }else newOrder()
+      checkpoint()
+      updateStats();
+      setMessage("Lunch rush is ON. Let's go!", "good");
+      timer = setInterval(tick, 100);
+    }
+    function tick() {
+      if (!playing) return;
+      if(document.hidden)return
+      if(Math.floor(timeLeft*10)%5===0)checkpoint()
+      timeLeft -= 0.1;
+      patience -= 0.1;
+      if (patience <= 0) {
+        missed++;
+        score = Math.max(0, score - 5);
+        combo = 0;
+        setMessage("Too slow! Customer left. -5 points.", "bad");
+        newOrder();
+      }
+      if (timeLeft <= 0) {
+        timeLeft = 0;
+        updateStats();
+        endGame();
+        return;
+      }
+      updateStats();
+    }
+    function serve(food) {
+      if (!playing || !currentOrder) return;
+      if (food === currentOrder.item) {
+        combo++;
+        served++;
+        const points = 10 + Math.min((combo - 1) * 2, 20) + (currentOrder.vip ? 5 : 0);
+        score += points;
+        setMessage("Perfect! " + food + " served. +" + points + " points.", "good");
+        newOrder();
+      } else {
+        combo = 0;
+        score = Math.max(0, score - 2);
+        patience = Math.max(0, patience - 1.4);
+        setMessage("Wrong order! Check the customer's request. -2 points.", "bad");
+        updateStats();
+      }
+    }
+    function endGame() {
+      playing=false;checkpoint()
+      try{let life=Number(localStorage.getItem('es.customers')||0)+served;localStorage.setItem('es.customers',life);$('overlayKicker').title=String(life)}catch{}
+      if (timer) clearInterval(timer);
+      timer = null;
+      setControls(false);
+      if (score > best) {
+        best = score;
+        try { localStorage.setItem("geraiRushBest", String(best)); } catch (e) {}
+        $("bestScore").textContent = best;
+      }
+      $("overlayKicker").textContent = 'Stall rank '+(1+Math.floor(Number($('overlayKicker').title||0)/25))+' · '+($('overlayKicker').title||served)+' lifetime orders';
+      $("overlayTitle").textContent = score >= 150 ? "You're a gerai legend!" : score >= 80 ? "Good work, boss!" : "Keep practising, boss!";
+      $("overlayText").textContent = "You served " + served + " customers and missed " + missed + ". Can you beat your score next round?";
+      $("overlayScore").hidden = false;
+      $("overlayScore").textContent = score + " pts";
+      $("overlayButton").textContent = "Play again";
+      $("overlay").hidden = false;
+      $("startButton").textContent = "Play again";
+      $("orderName").textContent = "Stall closed";
+      $("orderNote").textContent = "The lunch rush is over. Take a breather!";
+      $("customerLabel").textContent = "Shift complete";
+      $("customerTag").textContent = "CLOSED";
+      $("patienceText").textContent = "Time is up";
+      setMessage("Final score: " + score + ". Best score: " + best + ".", "good");
+    }
+    function resetGame() {
+      if (timer) clearInterval(timer);
+      timer = null; playing = false; score = 0; combo = 0; timeLeft = 60; patience = 8; maxPatience = 8;
+      currentOrder = null; customerNumber = 0; served = 0; missed = 0;
+      setControls(false);
+      $("score").textContent = "0"; $("combo").textContent = "x0"; $("time").textContent = "60";
+      $("avatar").textContent = "A"; $("customerName").textContent = "Waiting for customer";
+      $("customerLabel").textContent = "Your next order"; $("customerTag").textContent = "READY?";
+      $("orderName").textContent = "Start your stall"; $("orderNote").textContent = "Tap the matching menu item below.";
+      $("patienceBar").style.width = "100%"; $("patienceText").textContent = "Ready when you are";
+      $("overlayKicker").textContent = "Welcome to the gerai"; $("overlayTitle").textContent = "Ready for the rush?";
+      $("overlayText").textContent = "Serve as many customers as you can in 60 seconds. Correct orders earn points. VIP customers give bonus points.";
+      $("overlayScore").hidden = true; $("overlayButton").textContent = "Open the stall"; $("overlay").hidden = false;
+      $("startButton").textContent = "Start game";
+      setMessage("Press \"Open the stall\" when you're ready.");
+    }
+    foodButtons.forEach((button) => button.addEventListener("click", () => serve(button.dataset.food)));
+    $("overlayButton").addEventListener("click", startGame);
+    $("startButton").addEventListener("click", startGame);
+    $("resetButton").addEventListener("click", ()=>{resume=null;resetGame();checkpoint()});
+    resetGame()
+    try{resume=JSON.parse(localStorage.getItem('es.rush'));if(resume&&resume.timeLeft>0){$('overlayButton').textContent='Resume · '+Math.ceil(resume.timeLeft)+'s';$('overlayTitle').textContent='Your stall is waiting'}else resume=null}catch{}
+  </script>
+</body>
+</html>

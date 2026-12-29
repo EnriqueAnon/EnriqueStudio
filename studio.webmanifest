@@ -1,0 +1,1 @@
+{"name": "Enrique Studio \u2022 Malaysian Arcade", "short_name": "Enrique", "display": "standalone", "start_url": "./games.html", "scope": "./", "theme_color": "#101328", "background_color": "#101328", "icons": [{"src": "icon192.png", "sizes": "192x192", "type": "image/png"}, {"src": "icon512.png", "sizes": "512x512", "type": "image/png"}]}

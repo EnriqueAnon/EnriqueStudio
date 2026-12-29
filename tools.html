@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#100b25"><title>Enrique Studio · Tools</title><style>
+<!DOCTYPE html><html lang="en"><meta name="author" content="Enrique"><meta name="referrer" content="no-referrer"><meta name="theme-color" content="#101328"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#100b25"><title>Enrique Studio · Tools</title><link rel="manifest" href="studio.webmanifest"><link rel="apple-touch-icon" href="icon180.png"><meta name="apple-mobile-web-app-capable" content="yes"><style>
 *{box-sizing:border-box}body{margin:0;background:#0c0b12;color:#faf9ff;font:16px Arial,sans-serif}main,header,footer{width:min(1160px,90%);margin:auto}header,nav,.row,footer,.brand{display:flex;align-items:center;justify-content:space-between;gap:16px}header{height:82px}.brand{font-size:21px;font-weight:750;letter-spacing:-1px;gap:10px}a,button{color:inherit;text-decoration:none;cursor:pointer;font:600 14px Arial;border:none;background:none}nav{gap:32px;color:#bbb7ca}nav a:hover,nav button:hover,em{color:#bb9aff}nav button{padding:0}.hero,article{position:relative;border-radius:22px;overflow:hidden;border:1px solid #302840;background:#171420}.hero{isolation:isolate;padding:76px 6%}.hero canvas,.hero:after{position:absolute;inset:0;width:100%;height:100%;z-index:-2}.hero:after{content:'';background:linear-gradient(90deg,#100d24fc,#130e29cf 32%,transparent 68%);z-index:-1}canvas{image-rendering:pixelated;display:block;width:100%}small{font:bold 12px monospace;letter-spacing:2px;color:#c3a5ff}h1{font-size:clamp(46px,6vw,82px);letter-spacing:-.07em;margin:18px 0 14px}em{font-style:normal}p{color:#c4bfd3;line-height:1.6;margin:8px 0 24px}.hero p{font-size:18px}.btn,select{display:inline-block;padding:15px 21px;background:#8651ef;border-radius:11px;color:white}.btn:hover{background:#9a70ff}.row{margin:42px 0 20px}h2{font-size:30px;letter-spacing:-1.3px;margin:0}.filters{display:flex;gap:6px}.filters button{padding:9px 17px;border-radius:30px;color:#bcb7cb}.filters .on{background:#37265a;color:#d9c5ff}section{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}article{border-radius:17px;transition:.2s}article:hover{border-color:#ab84ff;transform:translateY(-3px)}article div{padding:21px}article button{font-size:22px;letter-spacing:-.7px;padding:0;display:block;margin-top:10px;width:100%;text-align:left}article button:after{content:'';position:absolute;inset:0}article p{font-size:14px;margin-bottom:0}b{float:right;color:#b299ee}footer{margin:50px auto;padding-top:24px;border-top:1px solid #292633;color:#a49fb4;font-size:14px}dialog{background:#191624;color:white;border:1px solid #403550;border-radius:20px;padding:26px;width:min(520px,94%)}dialog::backdrop{background:#060410de}#close{float:right;font-size:24px}dialog canvas{border-radius:12px;touch-action:none}#panel{text-align:center}output{display:block;font:bold 64px monospace;margin:24px auto}.sw{width:33%;height:92px;text-shadow:0 1px 4px black;margin-bottom:20px}.btn{margin-right:5px}
 @media(max-width:740px){section{grid-template-columns:1fr}nav{gap:13px}.brand{font-size:17px}header{height:66px}.hero{padding:32px 6% 176px}.hero canvas{height:65%;top:auto;width:145%;left:-38%}.hero:after{background:linear-gradient(#100d24 35%,transparent 74%)}.hero p{font-size:15px;margin-bottom:14px}h1{font-size:11vw}.row{flex-wrap:wrap;margin-top:30px}h2{font-size:24px}.filters button{padding:8px 10px}nav a:first-child{display:none}}
 
@@ -247,14 +247,14 @@ body.front main{padding-bottom:8px}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after,::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 }
 @view-transition{navigation:auto}
-</style><body class="library"><header id="home"><a class="brand" aria-label="Enrique Studio home" href="index.html"><svg width="35" height="34" viewBox="0 0 35 34" fill="#ac81ff"><path d="M8 2H35L31 9H4ZM4 13H28L24 20H0ZM4 24H30L26 31H0Z"/></svg>Enrique Studio</a><nav class="glass"><a href="index.html">Home</a><a href="games.html">Games</a><a href="tools.html" aria-current="page">Tools</a><a href="tools.html?category=Lab">Lab</a><button onclick="document.getElementById('about').showModal()">About</button></nav></header><main><div class="intro"><small>ENRIQUE TOOLBOX</small><h1>Tools</h1></div><div id="directory"></div><details><summary>How your data is handled</summary><p>Files are processed in your browser. Some tools load external software and model weights when you run them. Device voices may use network services. Avoid confidential inputs. Notes, trackers and game saves use this browser’s storage. Clearing site data removes them. Always check results before publishing or making financial decisions.</p></details></main><footer><span>© Enrique Studio</span><a href="#home">Back to top ↑</a></footer><dialog id="about"><button class="dismiss" aria-label="Close" onclick="this.parentNode.close()">×</button><h2>Enrique Studio</h2><p>Enrique’s independent studio for Malaysian street food games, arcade experiments and everyday browser tools.</p><a href="games.html">Games ↗</a> &nbsp; <a href="tools.html">Tools ↗</a></dialog><script>'use strict';
+#output button[aria-pressed=true]{background:#8cebdc;color:#152332}#output button,#output a{min-height:46px;display:inline-flex;align-items:center;padding:10px 13px;margin:4px;overflow-wrap:anywhere}#output input[type=range]{width:100%;min-height:42px}#output pre{white-space:pre-wrap;overflow-wrap:anywhere}#output video,#output audio{max-width:100%}</style><body class="library"><header id="home"><a class="brand" aria-label="Enrique Studio home" href="index.html"><svg width="35" height="34" viewBox="0 0 35 34" fill="#ac81ff"><path d="M8 2H35L31 9H4ZM4 13H28L24 20H0ZM4 24H30L26 31H0Z"/></svg>Enrique Studio</a><nav class="glass"><a href="index.html">Home</a><a href="games.html">Games</a><a href="tools.html" aria-current="page">Tools</a><a href="tools.html?category=Lab">Lab</a><button onclick="document.getElementById('about').showModal()">About</button></nav></header><main><div class="intro"><small>ENRIQUE TOOLBOX</small><h1>Tools</h1></div><div id="directory"></div><details><summary>How your data is handled</summary><p>Files are processed in your browser. Some tools load external software and model weights when you run them. Device voices may use network services. Avoid confidential inputs. Notes, trackers and game saves use this browser’s storage. Clearing site data removes them. Always check results before publishing or making financial decisions.</p></details></main><footer><span>© Enrique Studio</span><a href="#home">Back to top ↑</a></footer><dialog id="about"><button class="dismiss" aria-label="Close" onclick="this.parentNode.close()">×</button><h2>Enrique Studio</h2><p>Enrique’s independent studio for Malaysian street food games, arcade experiments and everyday browser tools.</p><a href="games.html">Games ↗</a> &nbsp; <a href="tools.html">Tools ↗</a></dialog><script>'use strict';
 const $=s=>document.querySelector(s), list=[], el=(tag,text)=>{let e=document.createElement(tag);if(text!=null)e.textContent=text;return e}, add=(p,e)=>{p.append(e);return e}, show=(v)=>add(out,el('pre',v)), btn=(t,f,p=out)=>{let b=add(p,el('button',t));b.type='button';b.onclick=async()=>{try{await f(b)}catch(e){show(e.message)}};return b}
 let cat='Business',out,form
 function tool(name,fields,run,tip='',action='Create',init){list.push({name,fields,run,tip,action,init,cat,id:name.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/-$/,'')})}
 function save(data,name){let a=el('a','Download '+name);a.download=name;a.href=typeof data==='string'?data:URL.createObjectURL(data);add(out,a);return a}
-function result(t){let a=add(out,el('textarea'));a.value=t;btn('Copy',()=>navigator.clipboard.writeText(a.value));btn('Save text',()=>save(new Blob([a.value]),'enrique.txt').click())}
+function result(t){let a=add(out,el('textarea'));a.value=t;btn('Copy',async()=>{try{await navigator.clipboard.writeText(a.value)}catch{a.focus();a.select();show('Text selected. Use Copy on your device.')}});btn('Save text',()=>save(new Blob([a.value]),'enrique.txt').click())}
 const scripts={}
-async function lib(path,key){if(window[key])return window[key];if(!scripts[path])scripts[path]=new Promise((ok,no)=>{let s=el('script');s.src='https://cdn.jsdelivr.net/npm/'+path;s.onload=ok;s.onerror=()=>no(Error('Library unavailable. Check your connection and reload.'));document.head.append(s)});await scripts[path];return window[key]}
+async function lib(path,key){if(window[key])return window[key];if(!scripts[path])scripts[path]=new Promise((ok,no)=>{let s=el('script');s.src='https://cdn.jsdelivr.net/npm/'+path;let fail=()=>{delete scripts[path];s.remove();no(Error('Library unavailable. Check your connection and retry.'))};let tid=setTimeout(fail,30000);s.onload=()=>{clearTimeout(tid);ok()};s.onerror=()=>{clearTimeout(tid);fail()};document.head.append(s)});await scripts[path];if(!window[key]){delete scripts[path];throw Error('Download incomplete. Try again.')}return window[key]}
 const fmt=n=>Number(n).toLocaleString('en-MY',{maximumFractionDigits:2,minimumFractionDigits:2}), pos=n=>{if(!(n>0))throw Error('Enter a positive divisor.');return n}, lines=s=>s.trim().split(/\n/).filter(x=>x.trim()),num=x=>{if(!String(x).trim()||!Number.isFinite(+x))throw Error('Check numeric values.');return +x}
 function calc(n,f,fn,t=''){tool(n,f.split('|').map(v=>'#'+v),(...a)=>{let obj=fn(...a);for(let [k,v] of Object.entries(obj)){if(typeof v==='number'&&!Number.isFinite(v))throw Error('Check the values and try again.');show(k+'   '+(typeof v==='number'?fmt(v):v))}},'Use RM for money and enter 5 for 5%. '+t,'Calculate')}
 calc('Profit margin','Revenue|Cost',(r,c)=>({Profit:r-c,'Margin %':100*(r-c)/pos(r)}))
@@ -433,13 +433,60 @@ let {pipeline}=await transformers(),a=await pipeline('automatic-speech-recogniti
 let stamp=v=>new Date(v*1000).toISOString().slice(11,23).replace('.',',')
 if(n==='Automatic subtitles'){let s=r.chunks.map(({text,timestamp:[s,e]},i)=>[i+1,stamp(s)+' --> '+stamp(e??s+3),text.trim()].join('\n')).join('\n\n');result(s);save(new Blob([s]),'subtitles.srt')}else result(r.text)
 },'Downloads Whisper. Use short browser-decodable audio files. Check names and timestamps.','Transcribe')
-tool('AI background remover',[file],async f=>{let {pipeline}=await transformers(),p=await pipeline('background-removal','Xenova/modnet',{dtype:'fp32'}),[i]=await p(URL.createObjectURL(f));let b=await i.toBlob();add(out,new Image()).src=URL.createObjectURL(b);save(b,'portrait.png')},'Downloads a portrait segmentation model. Designed for people.','Remove background')
+function flood(data,w,h,start,tol){
+ const seen=new Uint8Array(w*h),queue=new Int32Array(w*h),a=start*4
+ let end=0
+ function take(p){if(seen[p])return;seen[p]=1;let j=p*4
+ if((data[j]-data[a])**2+(data[j+1]-data[a+1])**2+(data[j+2]-data[a+2])**2<=tol*tol*3)queue[end++]=p}
+ take(start)
+ for(let k=0;k<end;k++){let p=queue[k];if(p%w)take(p-1);if(p%w<w-1)take(p+1);if(p>=w)take(p-w);if(p<w*(h-1))take(p+w)}
+ return queue.subarray(0,end)
+}
+tool('AI background remover',[file],async f=>{
+ const im=await image(f),scale=Math.min(1,1800/Math.max(im.naturalWidth,im.naturalHeight)),cv=el('canvas'),w=cv.width=Math.max(1,Math.round(im.naturalWidth*scale)),h=cv.height=Math.max(1,Math.round(im.naturalHeight*scale)),c=cv.getContext('2d',{willReadFrequently:true})
+ URL.revokeObjectURL(im.src);c.drawImage(im,0,0,w,h)
+ const orig=c.getImageData(0,0,w,h),pixels=c.getImageData(0,0,w,h),d=pixels.data,history=[]
+ let brush='Pick',drag=false,prev,link,version=0
+ const msg=show('Tap a background area to remove it. Use Restore to paint details back.')
+ cv.style.cssText='display:block;width:100%;max-height:none;height:auto;touch-action:none;border-radius:12px;background:repeating-conic-gradient(#788196 0 25%,#485165 0 50%) 0/20px 20px'
+ add(out,cv)
+ function slider(title,a,b,n){let l=add(out,el('label')),t=add(l,el('span')),v=add(l,el('input'));v.type='range';v.min=a;v.max=b;v.value=n;v.oninput=()=>t.textContent=title+' '+v.value;v.oninput();return v}
+ const tol=slider('Colour tolerance',0,120,25),sz=slider('Brush size %',1,18,5)
+ function snapshot(){if(history.length>=5)history.shift();let v=new Uint8Array(w*h);for(let i=0;i<v.length;i++)v[i]=d[4*i+3];history.push(v)}
+ function paint(){version++;if(link){URL.revokeObjectURL(link.href);link.remove();link=null}c.putImageData(pixels,0,0)}
+ function cut(p){let ids=flood(d,w,h,p,+tol.value);for(let j of ids)d[j*4+3]=0;paint();msg.textContent='Removed connected area. Undo and lower tolerance if too much disappeared.'}
+ const buttons=['Pick','Erase','Restore'].map(x=>btn(x,()=>{brush=x;buttons.forEach((b,i)=>b.setAttribute('aria-pressed',String(['Pick','Erase','Restore'][i]===x)));msg.textContent=x==='Pick'?'Tap another background colour.':x+' · drag across the image.'}))
+ buttons[0].setAttribute('aria-pressed','true')
+ function move(e){if(!drag)return;let r=cv.getBoundingClientRect(),x=Math.max(0,Math.min(w-1,Math.floor((e.clientX-r.left)*w/r.width))),y=Math.max(0,Math.min(h-1,Math.floor((e.clientY-r.top)*h/r.height)))
+ if(brush==='Pick'){drag=false;cut(x+w*y);return}
+ let rad=Math.max(1,Math.round(Math.max(w,h)*sz.value/200)),[u,v]=prev||[x,y],steps=Math.max(1,Math.ceil(Math.hypot(u-x,v-y)/rad*2))
+ for(let t=1;t<=steps;t++){let X=Math.round(u+(x-u)*t/steps),Y=Math.round(v+(y-v)*t/steps)
+ for(let j=Math.max(0,Y-rad);j<=Math.min(h-1,Y+rad);j++)for(let i=Math.max(0,X-rad);i<=Math.min(w-1,X+rad);i++)if((i-X)**2+(j-Y)**2<=rad**2){let q=(j*w+i)*4+3;d[q]=brush==='Erase'?0:orig.data[q]}}
+ prev=[x,y];paint()}
+ cv.onpointerdown=e=>{if(!e.isPrimary)return;cv.setPointerCapture(e.pointerId);snapshot();drag=true;prev=null;move(e)}
+ cv.onpointermove=move;cv.onpointerup=cv.onpointercancel=()=>drag=false
+ btn('Undo',()=>{let v=history.pop();if(!v)return;for(let i=0;i<v.length;i++)d[i*4+3]=v[i];paint()})
+ btn('Reset',()=>{snapshot();d.set(orig.data);paint();msg.textContent='Original restored.'})
+ const ai=btn('AI portrait',async()=>{let ver=version;ai.disabled=true;msg.textContent='Loading portrait model… You can keep editing.'
+ let url=URL.createObjectURL(f)
+ try{let job=async()=>{let m=await transformers(),model=await m.AutoModel.from_pretrained('Xenova/modnet',{dtype:'fp32'});try{let proc=await m.AutoProcessor.from_pretrained('Xenova/modnet'),raw=await m.RawImage.fromURL(url),input=await proc(raw),res=await model({input:input.pixel_values}),mask=res.output||Object.values(res)[0];if(!mask?.data||!mask.dims)throw Error();return mask}finally{await model.dispose?.()}}
+ let mask=await Promise.race([job(),new Promise((_,no)=>setTimeout(()=>no(Error()),60000))])
+ if(ver!==version||!cv.isConnected)return
+ let [mh,mw]=mask.dims.slice(-2);if(!mw||!mh||mw*mh!==mask.data.length)throw Error()
+ snapshot();for(let y=0;y<h;y++)for(let x=0;x<w;x++){let j=(y*w+x)*4+3;d[j]=orig.data[j]*mask.data[Math.floor(y*mh/h)*mw+Math.floor(x*mw/w)]}paint();msg.textContent='Portrait ready. Use Restore or Erase for touch-ups.'
+ }catch{msg.textContent='Portrait model unavailable. Pick, Erase and Restore still work offline.'}finally{URL.revokeObjectURL(url);ai.disabled=false}})
+ btn('Export PNG',()=>{let v=version;cv.toBlob(b=>{if(v!==version||!cv.isConnected)return;if(!b){msg.textContent='Export failed. Try a smaller image.';return}if(link){URL.revokeObjectURL(link.href);link.remove()}link=save(b,'cutout.png');link.target='_blank';link.rel='noopener';msg.textContent='Tap Download. If your browser opens the PNG, long-press to save.'},'image/png')})
+ // Sample the top-left corner only when the selection leaves visible pixels.
+ let ids=flood(d,w,h,0,+tol.value)
+ if(ids.length>w*h*.025&&ids.length<w*h*.95){snapshot();cut(0)}
+},'Local cutout editor for photos and products. AI portrait is optional and downloads a model. Output up to 1800 px.','Open editor')
+
 tool('Text to speech',[text,'#Speed=1'],(s,r)=>{speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(s);u.rate=r;speechSynthesis.speak(u);btn('Stop',()=>speechSynthesis.cancel())},'Plays a system voice. Some device voices use online services. No audio export.','Speak')
 let engine
 for(let [n,prompt] of Object.entries({'Resume reviewer':'Review this CV and give three specific improvements','Cover letter':'Write a concise cover letter based on these facts and job description','Grammar checker':'Correct grammar and explain corrections','Paraphraser':'Paraphrase without changing the meaning','Meeting summariser':'Summarise the notes with owners and action items','Document summariser':'Summarise the pasted document in plain language','Interview simulator':'Interview the user for their role. Ask one question at a time and give feedback on answers','Product description':'Write a product description using only supplied facts','Social caption':'Write three distinct social captions','Study quiz':'Write five questions and a separate answer key from the notes','Formal email':'Draft a formal email based on these notes'})){
 let interview=n==='Interview simulator'
 tool('AI '+n,[interview?'*Role and experience':'*Paste text or instructions'],async s=>{
-if(!navigator.gpu)throw Error('This tool needs a WebGPU browser and compatible GPU.')
+if(!navigator.gpu||!await navigator.gpu.requestAdapter())throw Error('This device cannot run the local AI model. Open this site over HTTPS in a browser with WebGPU support.')
 let status=show('Checking device…'),web=await import('https://esm.run/@mlc-ai/web-llm@0.2.79')
 let model=web.prebuiltAppConfig.model_list.find(v=>v.model_id.startsWith('Qwen2.5-1.5B-Instruct-q4f32'))||web.prebuiltAppConfig.model_list.find(v=>v.model_id.startsWith('Qwen2.5-1.5B-Instruct'));if(!model)throw Error('Language model unavailable.');engine??=await web.CreateMLCEngine(model.model_id,{initProgressCallback:p=>status.textContent=p.text})
 let messages=[{role:'system',content:prompt+'. Do not invent facts.'}]
@@ -473,12 +520,12 @@ function display(item){
  $('.intro').hidden=true
  let back=link(area,'← All tools',home+'#directory');back.className='back'
  let layout=add(area,el('div'));layout.className='layout'
- let left=add(layout,el('div'));left.className='sheet';add(left,el('small',item.cat.toUpperCase()));add(left,el('h1',item.name));if(item.tip)add(left,el('p',item.tip));if(/lib\(|await pdf\(|transformers\(|await reader\(|import\(/.test(String(item.run)))add(left,el('p','Requires an internet connection to load software or model files.'))
+ let left=add(layout,el('div'));left.className='sheet';add(left,el('small',item.cat.toUpperCase()));add(left,el('h1',item.name));if(item.tip)add(left,el('p',item.tip));if(item.id!=="ai-background-remover"&&/lib\(|await pdf\(|transformers\(|await reader\(|import\(/.test(String(item.run)))add(left,el('p','Requires an internet connection to load software or model files.'))
  if(['epf-socso-eis','take-home-salary','pcb-planning-estimate','overtime'].includes(item.id)){let links=add(left,el('p'));for(let [t,u] of [['EPF schedule','https://www.kwsp.gov.my/en/epf-act-1991-third-schedule'],['PERKESO calculator','https://www.perkeso.gov.my/en/our-services/employer-employee/contribution-calculator.html'],['HASiL','https://www.hasil.gov.my/']]){let a=link(links,t+' ↗  ',u);a.target='_blank';a.rel='noopener'}}
  form=add(left,el('form'))
  let controls=item.fields.map((v,i)=>{
  let type=v[0],raw='#@*+!?'.includes(type)?v.slice(1):v,[label,def]=raw.split('='),[title,options]=label.split(':'),l=add(form,el('label',title)),a=add(l,el(options?'select':type==='*'?'textarea':'input'))
- if(options)options.split(',').forEach(x=>add(a,el('option',x)))
+ if(item.id==='ai-background-remover')a.accept='image/*';if(options)options.split(',').forEach(x=>add(a,el('option',x)))
  else if('!?+'.includes(type)){a.type='file';a.multiple=type==='+'}
  else if(type==='#'){a.type='number';a.step='any';if(!['subtitle-editor','unit-converter','profit-margin','expense-tracker'].includes(item.id))a.min=0}
  else if(type==='@'){a.type='date';let now=new Date();a.value=new Date(now-now.getTimezoneOffset()*60000).toISOString().slice(0,10)}
@@ -489,7 +536,7 @@ function display(item){
  let submit=add(form,el('button',item.action+'  →'));submit.className='btn'
  let right=add(layout,el('div'));right.className='sheet result';add(right,el('small','OUTPUT'));out=add(right,el('div'));out.id='output';out.setAttribute('aria-live','polite')
  if(item.init){try{item.init();if(!out.children.length)show('Ready.')}catch{show('Browser storage unavailable.')}}else show('Your result will appear here.')
- form.onsubmit=async e=>{e.preventDefault();document.activeElement?.blur();out.replaceChildren();submit.disabled=true;let status=add(left,el('p','Working…'));try{await item.run(...controls.map(f=>f()))}catch(err){out.replaceChildren();show('Unable to finish. '+err.message)}finally{status.remove();if(!item.name.endsWith('recorder')||!out.querySelector('button'))submit.disabled=false;if(innerWidth<760)right.scrollIntoView({block:'start'})}}
+ form.onsubmit=async e=>{e.preventDefault();document.activeElement?.blur();if(out.querySelectorAll)out.querySelectorAll('a[download],img,video,audio').forEach(x=>{let url=x.href||x.src;if(url?.startsWith('blob:'))URL.revokeObjectURL(url)});out.replaceChildren();submit.disabled=true;let status=add(left,el('p','Working…'));try{await item.run(...controls.map(f=>f()))}catch(err){out.replaceChildren();show('Unable to finish. '+err.message)}finally{status.remove();if(!item.name.endsWith('recorder')||!out.querySelector('button'))submit.disabled=false;if(innerWidth<760)right.scrollIntoView({block:'start'})}}
  let related=add(area,el('div'));related.className='tags';list.filter(x=>x.cat===item.cat&&x!==item).slice(0,4).forEach(x=>link(related,x.name,'?tool='+x.id))
 }
 function directory(){
@@ -525,4 +572,4 @@ if(new URLSearchParams(location.search).get('category')==='Lab'){
  document.querySelector('#home nav [aria-current]').removeAttribute('aria-current')
  document.querySelector('#home nav a[href*="category=Lab"]').setAttribute('aria-current','page')
 }
-</script></body></html>
+</script><script>if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('./sw.js').catch(()=>{})</script></body></html>

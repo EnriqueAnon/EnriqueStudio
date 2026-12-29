@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="en"><meta name="author" content="Enrique"><meta name="referrer" content="no-referrer"><meta name="theme-color" content="#101328">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#172a22">
+<meta name="description" content="Pasar Malam Tycoon — build a Malaysian night market food business by Runcit Ali.">
+<title>Pasar Malam Tycoon | Runcit Ali</title>
+<style>
+:root{--ink:#1d2a22;--muted:#718078;--paper:#f6f3e9;--card:#fffdf7;--line:#e9e3d5;--green:#1f6b4c;--green2:#2f9165;--lime:#d8ed9b;--orange:#e98a43;--red:#d75b4d;--gold:#f2c45d;--shadow:0 12px 30px rgba(36,49,39,.08)}
+*{box-sizing:border-box}html{background:var(--paper)}body{margin:0;color:var(--ink);font-family:ui-rounded,"Trebuchet MS",system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:radial-gradient(circle at 8% 0%,#fff9e9 0,transparent 30rem),var(--paper);min-height:100vh}button{font:inherit;cursor:pointer}button:disabled{opacity:.45;cursor:not-allowed}.app{max-width:1280px;margin:0 auto;padding:22px 22px 42px}.topbar{display:flex;align-items:center;justify-content:space-between;gap:18px;margin-bottom:18px}.brand{display:flex;align-items:center;gap:12px}.brand-mark{width:48px;height:48px;border-radius:16px;background:var(--green);color:#fff;display:grid;place-items:center;font-size:25px;box-shadow:0 7px 16px #1f6b4c33}.brand h1{font-size:19px;line-height:1.05;margin:0;letter-spacing:-.5px}.brand small{display:block;color:var(--muted);font-size:11px;font-weight:800;letter-spacing:1.5px;margin-top:5px}.top-actions{display:flex;gap:8px;align-items:center}.pill{border:1px solid var(--line);background:#fffdf8;border-radius:999px;padding:9px 13px;font-size:12px;font-weight:800;color:#58665d}.btn{border:0;border-radius:12px;padding:11px 15px;font-weight:900;transition:transform .15s,filter .15s}.btn:hover:not(:disabled){transform:translateY(-1px);filter:brightness(1.03)}.btn-primary{background:var(--green);color:white;box-shadow:0 6px 14px #1f6b4c2b}.btn-soft{background:#edf4e7;color:var(--green)}.btn-orange{background:#fff0df;color:#a95b1c}.btn-ghost{background:#f4f1e8;color:#6e766e}.btn-danger{background:#ffebe7;color:#a83f34}.hero{background:linear-gradient(112deg,#183f30,#246749 60%,#2d7954);color:#fff;border-radius:24px;padding:23px 25px;position:relative;overflow:hidden;box-shadow:var(--shadow);margin-bottom:16px}.hero:after{content:"🍢";position:absolute;right:9%;top:-22px;font-size:130px;opacity:.13;transform:rotate(-16deg)}.hero-kicker{color:#d8ed9b;font-size:11px;font-weight:1000;letter-spacing:2px;text-transform:uppercase}.hero h2{font-size:clamp(25px,4vw,38px);line-height:1.03;margin:8px 0 7px;letter-spacing:-1.5px;max-width:600px}.hero p{margin:0;color:#d5e6d8;font-size:13px;max-width:570px;line-height:1.5}.stats{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin:0 0 16px}.stat{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:13px 14px;box-shadow:0 4px 12px #273b2d08;min-width:0}.stat-label{font-size:10px;color:var(--muted);font-weight:900;letter-spacing:1.1px;text-transform:uppercase}.stat-value{font-size:23px;font-weight:1000;letter-spacing:-.8px;margin-top:4px;white-space:nowrap}.stat-sub{font-size:10px;color:#879188;margin-top:2px}.layout{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(300px,.85fr);gap:15px;align-items:start}.left-col,.right-col{display:grid;gap:15px}.panel{background:var(--card);border:1px solid var(--line);border-radius:19px;padding:17px;box-shadow:0 5px 16px #273b2d07}.panel-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:13px}.panel-title{font-size:16px;font-weight:1000;letter-spacing:-.35px}.panel-note{font-size:11px;color:var(--muted);margin-top:3px}.section-tag{font-size:10px;font-weight:1000;letter-spacing:1px;text-transform:uppercase;color:var(--green);background:#eaf3e7;border-radius:999px;padding:6px 9px;white-space:nowrap}.market-strip{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:12px}.event-chip{background:#fff3db;border:1px solid #f2dfb7;color:#8c5a15;padding:7px 10px;border-radius:999px;font-size:11px;font-weight:900}.shift-card{background:#f1f6ed;border:1px solid #dce9d8;border-radius:15px;padding:14px;display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:13px}.shift-card strong{font-size:14px}.shift-card p{margin:4px 0 0;color:var(--muted);font-size:11px}.timer-wrap{min-width:104px;text-align:right}.timer{font-size:26px;font-weight:1000;letter-spacing:-1px;color:var(--green)}.timer-label{font-size:9px;color:var(--muted);font-weight:900;letter-spacing:1px;text-transform:uppercase}.progress{height:7px;background:#e9e7dc;border-radius:99px;overflow:hidden;margin-top:7px}.progress>i{display:block;height:100%;width:100%;background:var(--green2);border-radius:99px;transition:width .3s}.orders{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.order{border:1px solid #eee5d5;border-radius:15px;padding:12px;background:#fffefa;position:relative;overflow:hidden}.order:before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--gold)}.order.urgent:before{background:var(--red)}.order-top{display:flex;align-items:center;justify-content:space-between;gap:8px}.customer{font-size:12px;font-weight:1000}.order-id{font-size:9px;color:#a0a69e;font-weight:900}.order-food{font-size:18px;font-weight:1000;margin:9px 0 2px;letter-spacing:-.4px}.order-meta{font-size:10px;color:var(--muted)}.patience{height:5px;background:#eeeae0;border-radius:99px;overflow:hidden;margin:10px 0}.patience i{height:100%;display:block;background:#78b878;border-radius:99px}.order.urgent .patience i{background:var(--red)}.serve-row{display:flex;align-items:center;justify-content:space-between;gap:8px}.serve-btn{border:0;background:var(--green);color:white;border-radius:10px;padding:9px 11px;font-size:11px;font-weight:1000;flex:1}.serve-btn:disabled{background:#b6beb6}.tip{font-size:10px;color:#9b722a;font-weight:900}.empty-state{grid-column:1/-1;border:1px dashed #ded8c9;border-radius:15px;padding:25px 15px;text-align:center;color:#8c968d;font-size:12px}.empty-state b{display:block;color:#53635a;font-size:14px;margin-bottom:4px}.menu-list{display:grid;gap:9px}.menu-item{display:grid;grid-template-columns:42px minmax(0,1fr) auto;align-items:center;gap:10px;padding:10px;border:1px solid #eee8dc;border-radius:14px;background:#fffefa}.food-icon{width:42px;height:42px;border-radius:12px;background:#f8f0df;display:grid;place-items:center;font-size:24px}.food-name{font-weight:1000;font-size:12px}.food-desc{font-size:10px;color:var(--muted);margin-top:3px}.menu-controls{display:flex;align-items:center;gap:5px}.price{font-size:12px;font-weight:1000;min-width:49px;text-align:center}.mini-btn{border:1px solid #e8e3d8;background:#f7f5ed;color:#506055;width:25px;height:25px;border-radius:8px;font-weight:1000}.stock-line{font-size:10px;color:#758177;margin-top:4px}.stock-low{color:#bc5b37;font-weight:900}.stock-actions{display:flex;gap:5px;margin-top:7px}.stock-btn{border:0;background:#eaf3e7;color:#286044;padding:5px 8px;border-radius:7px;font-size:9px;font-weight:1000}.stock-btn:disabled{opacity:.4}.locked{opacity:.76;background:#f5f2e9}.unlock-btn{border:0;background:#f8e8c8;color:#805316;padding:7px 9px;border-radius:8px;font-size:10px;font-weight:1000}.upgrade-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.upgrade{border:1px solid #eee6d7;border-radius:14px;padding:11px;background:#fffefa;display:flex;gap:9px;align-items:flex-start}.upgrade-icon{font-size:22px}.upgrade strong{font-size:11px;display:block}.upgrade p{font-size:9px;color:var(--muted);line-height:1.35;margin:4px 0 7px}.upgrade .btn{font-size:10px;padding:7px 9px;border-radius:8px}.upgrade.owned{background:#eef5e9;border-color:#d7e7d2}.upgrade.owned .btn{background:#dcebd5;color:#2c6948}.ledger{display:grid;gap:8px}.ledger-row{display:flex;align-items:center;justify-content:space-between;font-size:11px;color:#66746b}.ledger-row b{color:var(--ink);font-size:12px}.ledger-row.total{border-top:1px solid var(--line);padding-top:9px;font-weight:1000}.ledger-row.total b{font-size:15px}.toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,20px);background:#1e3429;color:white;border-radius:12px;padding:11px 15px;font-size:12px;font-weight:900;box-shadow:0 12px 30px #0003;opacity:0;pointer-events:none;transition:.25s;z-index:20;max-width:90vw;text-align:center}.toast.show{opacity:1;transform:translate(-50%,0)}.modal-backdrop{position:fixed;inset:0;background:#17261ecc;display:none;place-items:center;padding:18px;z-index:30}.modal-backdrop.show{display:grid}.modal{width:min(470px,100%);background:#fffdf7;border-radius:22px;padding:23px;box-shadow:0 25px 70px #0005}.modal-icon{font-size:38px}.modal h2{font-size:24px;margin:7px 0}.modal p{font-size:12px;color:var(--muted);line-height:1.55}.summary-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:15px 0}.summary-cell{background:#f4f2e9;border-radius:12px;padding:11px}.summary-cell small{display:block;color:var(--muted);font-size:9px;font-weight:900;text-transform:uppercase;letter-spacing:.8px}.summary-cell b{font-size:18px;display:block;margin-top:3px}.modal-actions{display:flex;gap:8px;margin-top:17px}.modal-actions .btn{flex:1}.footer{text-align:center;color:#92998f;font-size:10px;margin-top:22px}.footer b{color:#59685d}.hidden{display:none!important}
+@media(max-width:900px){.layout{grid-template-columns:1fr}.right-col{grid-template-columns:1fr 1fr}.right-col .panel:last-child{grid-column:1/-1}}
+@media(max-width:600px){.app{padding:13px 12px 30px}.topbar{align-items:flex-start}.brand-mark{width:42px;height:42px}.brand h1{font-size:16px}.top-actions{gap:5px}.top-actions .pill{display:none}.hero{padding:20px;border-radius:19px}.hero:after{right:-5px;font-size:90px;top:5px}.stats{grid-template-columns:repeat(3,1fr);gap:7px}.stat{padding:10px;border-radius:13px}.stat-value{font-size:19px}.stat-label{font-size:8px}.stat-sub{font-size:9px}.panel{padding:13px;border-radius:16px}.orders{grid-template-columns:1fr}.right-col{grid-template-columns:1fr}.right-col .panel:last-child{grid-column:auto}.upgrade-grid{grid-template-columns:1fr 1fr}.shift-card{align-items:flex-start}.timer{font-size:22px}.menu-item{grid-template-columns:38px minmax(0,1fr) auto;gap:7px;padding:8px}.food-icon{width:38px;height:38px}.menu-controls{gap:3px}.price{min-width:43px}.footer{line-height:1.5}}
+
+html{-webkit-text-size-adjust:100%}button{touch-action:manipulation}
+.layout>*,.panel,.stats>*,.menu-item>*,.right-col,.left-col,.brand,.panel-head>*{min-width:0;overflow-wrap:anywhere}
+@media(max-width:760px){.layout{grid-template-columns:minmax(0,1fr)}.topline,.topbar,.panel-head,.shift-card,.stock-actions{flex-wrap:wrap}button{min-height:44px}}
+
+.modal-backdrop{overflow:auto;align-items:safe center}.modal{max-height:90vh;max-height:90dvh;overflow:auto}
+.stock-actions{flex-wrap:wrap}.menu-item{min-width:0}
+@media(max-width:1100px){
+.menu-item{grid-template-columns:38px minmax(0,1fr)}.menu-controls{grid-column:1/-1;justify-content:flex-end}
+.stock-actions{display:flex;gap:6px}.stock-btn,.mini-btn{min-height:44px}.mini-btn{width:44px}
+}
+@media(max-width:760px){.stats{grid-template-columns:repeat(3,minmax(0,1fr))}.right-col{grid-template-columns:minmax(0,1fr)}.stat-value{font-size:clamp(15px,4vw,20px)}.panel-head,.topbar{gap:8px}.top-actions{flex-wrap:wrap}.orders{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:390px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.upgrade-grid{grid-template-columns:minmax(0,1fr)}.hero{padding:12px}.top-actions{width:100%;justify-content:space-between}.modal{padding:12px}}
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="topbar">
+    <div class="brand"><div class="brand-mark">🛺</div><div><h1>RUNCIT ALI <span style="color:var(--green)">STUDIOS</span></h1><small>LOCAL IDEAS. BIG BUSINESS.</small></div></div>
+    <div class="top-actions"><span class="pill" id="saveStatus">● AUTO-SAVED</span><button class="btn btn-ghost" id="soundBtn" title="Toggle sound">🔊 Sound</button><button class="btn btn-ghost" id="resetBtn">↻ Reset</button></div>
+  </header>
+
+  <section class="hero">
+    <div class="hero-kicker">🇲🇾 Your Malaysian night market story starts here</div>
+    <h2>From one small gerai<br>to a pasar malam empire.</h2>
+    <p>Serve hungry customers, make smart business moves and turn your little food stall into the talk of the whole town.</p>
+  </section>
+
+  <section class="stats" aria-label="Business stats">
+    <div class="stat"><div class="stat-label">💵 Cash</div><div class="stat-value" id="cashStat">RM 250</div><div class="stat-sub">Available capital</div></div>
+    <div class="stat"><div class="stat-label">📅 Market night</div><div class="stat-value" id="dayStat">Day 1</div><div class="stat-sub" id="daySub">Just getting started</div></div>
+    <div class="stat"><div class="stat-label">⭐ Reputation</div><div class="stat-value" id="repStat">3.5</div><div class="stat-sub">Out of 5.0 stars</div></div>
+    <div class="stat"><div class="stat-label">🧾 Orders served</div><div class="stat-value" id="servedStat">0</div><div class="stat-sub">Lifetime customers</div></div>
+    <div class="stat"><div class="stat-label">🏪 Stall level</div><div class="stat-value" id="levelStat">1</div><div class="stat-sub" id="levelSub">Gerai tepi jalan</div></div>
+  </section>
+
+  <main class="layout">
+    <div class="left-col">
+      <section class="panel">
+        <div class="panel-head"><div><div class="panel-title">🌙 Tonight at the market</div><div class="panel-note" id="marketNote">Get your stock ready, then open your stall.</div></div><span class="section-tag" id="shiftBadge">PREPARATION</span></div>
+        <div class="market-strip"><span class="event-chip" id="eventChip">✨ Opening night buzz</span><span class="event-chip" id="weatherChip">☀️ Clear skies</span></div>
+        <div class="shift-card"><div><strong id="shiftTitle">Your gerai is closed</strong><p id="shiftDesc">Restock your menu and get ready for the dinner crowd.</p><button class="btn btn-primary" id="shiftBtn" style="margin-top:10px">Open gerai →</button></div><div class="timer-wrap"><div class="timer" id="timer">01:15</div><div class="timer-label">Time left tonight</div><div class="progress"><i id="timeBar"></i></div></div></div>
+        <div class="panel-head" style="margin-bottom:9px"><div><div class="panel-title" style="font-size:14px">🧍 Customer queue</div><div class="panel-note">Tap serve when you've prepared the right order.</div></div><span class="section-tag" id="queueCount">0 / 3 WAITING</span></div>
+        <div class="orders" id="orders"></div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-head"><div><div class="panel-title">🍽️ Your menu</div><div class="panel-note">Set your selling price and keep ingredients in stock.</div></div><span class="section-tag">MENU & STOCK</span></div>
+        <div class="menu-list" id="menuList"></div>
+      </section>
+    </div>
+
+    <div class="right-col">
+      <section class="panel">
+        <div class="panel-head"><div><div class="panel-title">🧰 Build your business</div><div class="panel-note">Invest in upgrades to grow faster.</div></div><span class="section-tag">UPGRADES</span></div>
+        <div class="upgrade-grid" id="upgradeGrid"></div>
+      </section>
+      <section class="panel">
+        <div class="panel-head"><div><div class="panel-title">📒 Cash book</div><div class="panel-note">Your business numbers for tonight.</div></div><span class="section-tag">LIVE</span></div>
+        <div class="ledger" id="ledger"></div>
+      </section>
+      <section class="panel">
+        <div class="panel-head"><div><div class="panel-title">🏆 Your next milestone</div><div class="panel-note">A little gerai can dream big.</div></div></div>
+        <div id="milestone"></div>
+      </section>
+    </div>
+  </main>
+  <div class="footer">Made with ❤️ in Malaysia · <b>Runcit Ali Studios</b> · Pasar Malam Tycoon v1.0</div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<div class="modal-backdrop" id="modalBackdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><div class="modal" id="modalContent"></div></div>
+
+<script>
+(() => {
+  'use strict';
+  const SAVE_KEY = 'runcitAliPasarMalamTycoon_v1';
+  const SHIFT_SECONDS = 75;
+  const products = [
+    {id:'nasi',name:'Nasi Lemak',emoji:'🍚',desc:'The breakfast legend, all day long.',cost:3.2,base:7,demand:1.35,initial:9,unlock:0,unlockCost:0},
+    {id:'roti',name:'Roti John',emoji:'🥖',desc:'Grilled, saucy and always popular.',cost:4.5,base:10,demand:1.12,initial:7,unlock:0,unlockCost:0},
+    {id:'jagung',name:'Air Jagung',emoji:'🥤',desc:'Sweet, cold and extra refreshing.',cost:1.5,base:4,demand:1.3,initial:10,unlock:0,unlockCost:0},
+    {id:'satay',name:'Satay Ayam',emoji:'🍢',desc:'Smoky skewers with kuah kacang.',cost:3.8,base:9,demand:1.05,initial:0,unlock:2,unlockCost:85},
+    {id:'apam',name:'Apam Balik',emoji:'🥞',desc:'Crispy edges, peanut filling.',cost:2.4,base:7,demand:.95,initial:0,unlock:3,unlockCost:115},
+    {id:'char',name:'Char Kuey Teow',emoji:'🍜',desc:'Wok hei that brings the crowd.',cost:4.9,base:12,demand:1.15,initial:0,unlock:5,unlockCost:180}
+  ];
+  const upgradeDefs = [
+    {id:'canopy',name:'Bigger Canopy',emoji:'⛺',desc:'Room for more hungry customers in your queue.',cost:180,effect:'Queue capacity +1'},
+    {id:'helper',name:'Hire a Helper',emoji:'🧑‍🍳',desc:'A pair of extra hands keeps customers happy.',cost:230,effect:'Customer patience +6 sec',daily:18},
+    {id:'viral',name:'Go Viral Online',emoji:'📱',desc:'Post your menu and bring in a bigger crowd.',cost:145,effect:'Customers arrive 20% faster'},
+    {id:'sign',name:'Neon Signboard',emoji:'💡',desc:'Stand out from every other stall.',cost:260,effect:'Tips and reputation boost'}
+  ];
+  const events = [
+    {name:'Opening night buzz',emoji:'✨',desc:'The crowd is curious about your new stall.',spawn:1,tip:1},
+    {name:'Payday crowd',emoji:'💸',desc:'People have extra ringgit to spend tonight.',spawn:1.12,tip:1.12},
+    {name:'Foodie weekend',emoji:'📸',desc:'Food lovers are out looking for something tasty.',spawn:1.2,tip:1.05},
+    {name:'Quiet neighbourhood',emoji:'🌿',desc:'A slower night. Make every customer count.',spawn:.82,tip:1.08},
+    {name:'Night market festival',emoji:'🎉',desc:'The whole town is here. Big crowd, big opportunity.',spawn:1.3,tip:1.15}
+  ];
+  const weathers = [
+    {name:'Clear skies',emoji:'☀️',spawn:1,desc:'Perfect weather for a pasar malam.'},
+    {name:'Light drizzle',emoji:'🌦️',spawn:.9,desc:'A little rain, but the regulars still come.'},
+    {name:'Heavy rain',emoji:'🌧️',spawn:.72,desc:'Fewer walk-ins. Keep your costs under control.'},
+    {name:'Cool evening',emoji:'🌙',spawn:1.08,desc:'Lovely weather for hot street food.'}
+  ];
+  const names = ['Aiman','Mira','Kak Ina','Abang Din','Farah','Jason','Afiq','Mei Ling','Kumar','Alya','Haziq','Nadia','Pak Mat','Siti','Danial','Amira'];
+  const $ = id => document.getElementById(id);
+  let state, tickHandle=null, toastHandle=null, soundOn=true, audioCtx=null;
+  const freshState = () => ({cash:250,day:1,rep:3.5,served:0,missed:0,level:1,shift:'closed',time:SHIFT_SECONDS,orders:[],nextOrderId:1,stock:{nasi:9,roti:7,jagung:10,satay:0,apam:0,char:0},prices:{nasi:7,roti:10,jagung:4,satay:9,apam:7,char:12},unlocked:['nasi','roti','jagung'],upgrades:{},event:events[0],weather:weathers[0],daily:{revenue:0,stockCost:0,expenses:0,served:0,missed:0},totalRevenue:0,marketVisits:0,highestCash:250,pendingStockCost:0});
+  function load(){try{const raw=localStorage.getItem(SAVE_KEY);if(!raw)return freshState();const parsed=JSON.parse(raw);const base=freshState();return {...base,...parsed,stock:{...base.stock,...parsed.stock},prices:{...base.prices,...parsed.prices},upgrades:{...base.upgrades,...parsed.upgrades},daily:{...base.daily,...parsed.daily},orders:Array.isArray(parsed.orders)?parsed.orders:[]};}catch(e){return freshState();}}
+  state=load();state.pendingStockCost=state.pendingStockCost||0;
+  function save(){try{localStorage.setItem(SAVE_KEY,JSON.stringify(state));$('saveStatus').textContent='● AUTO-SAVED';}catch(e){$('saveStatus').textContent='SAVE UNAVAILABLE';}}
+  function money(n){return 'RM '+Number(n||0).toFixed(2).replace(/\.00$/,'');}
+  function clamp(n,min,max){return Math.max(min,Math.min(max,n));}
+  function activeProducts(){return products.filter(p=>state.unlocked.includes(p.id));}
+  function maxQueue(){return state.upgrades.canopy?4:3;}
+  function spawnInterval(){return Math.max(3.7,6.4*(state.upgrades.viral?.8:1)/((state.weather.spawn||1)*(state.event.spawn||1)));}
+  function patience(){return 17+(state.upgrades.helper?6:0);}
+  function toast(msg){const el=$('toast');el.textContent=msg;el.classList.add('show');clearTimeout(toastHandle);toastHandle=setTimeout(()=>el.classList.remove('show'),2200);}
+  function beep(freq=620,duration=.07){if(!soundOn)return;try{audioCtx=audioCtx||new (window.AudioContext||window.webkitAudioContext)();const o=audioCtx.createOscillator(),g=audioCtx.createGain();o.type='sine';o.frequency.value=freq;g.gain.value=.035;o.connect(g);g.connect(audioCtx.destination);o.start();g.gain.exponentialRampToValueAtTime(.001,audioCtx.currentTime+duration);o.stop(audioCtx.currentTime+duration);}catch(e){}}
+  function renderStats(){
+    $('cashStat').textContent=money(state.cash);$('dayStat').textContent='Day '+state.day;$('repStat').textContent=state.rep.toFixed(1);$('servedStat').textContent=state.served;$('levelStat').textContent=state.level;
+    $('daySub').textContent=state.day===1?'Just getting started':state.day<5?'Building a loyal crowd':state.day<10?'A familiar market name':'Local legend in the making';
+    $('levelSub').textContent=['Gerai tepi jalan','Gerai popular','Stall favourite','Pasar malam star','Food court legend'][Math.min(state.level-1,4)];
+  }
+  function renderMarket(){
+    $('eventChip').textContent=state.event.emoji+' '+state.event.name;$('weatherChip').textContent=state.weather.emoji+' '+state.weather.name;
+    $('marketNote').textContent=state.event.desc+' '+state.weather.desc;
+    const running=state.shift==='open';$('shiftBadge').textContent=running?'OPEN FOR BUSINESS':'PREPARATION';$('shiftTitle').textContent=running?'Your gerai is open!':'Your gerai is closed';
+    $('shiftDesc').textContent=running?'Serve every order before the market closes.':'Restock your menu and get ready for the dinner crowd.';
+    $('shiftBtn').textContent=running?'Close stall early':'Open gerai →';$('shiftBtn').className='btn '+(running?'btn-orange':'btn-primary');
+    $('shiftBtn').disabled=false;
+    $('timer').textContent=String(Math.floor(state.time/60)).padStart(2,'0')+':'+String(Math.max(0,state.time%60)).padStart(2,'0');
+    $('timeBar').style.width=(state.time/SHIFT_SECONDS*100)+'%';$('timeBar').style.background=state.time<20?'var(--red)':'var(--green2)';
+    $('queueCount').textContent=state.orders.length+' / '+maxQueue()+' WAITING';
+  }
+  function renderOrders(){
+    const el=$('orders');if(state.shift!=='open'){el.innerHTML='<div class="empty-state"><b>🪑 No customers yet</b>Open your gerai when you are ready. The dinner crowd is waiting!</div>';return;}
+    if(!state.orders.length){el.innerHTML='<div class="empty-state"><b>👀 Looking for customers...</b>Keep your stall ready. Someone is bound to be hungry.</div>';return;}
+    el.innerHTML=state.orders.map(o=>{
+      const p=products.find(x=>x.id===o.product);const pct=clamp(o.patience/patience()*100,0,100);const urgent=pct<35;
+      return `<article class="order ${urgent?'urgent':''}"><div class="order-top"><span class="customer">🧍 ${o.name}</span><span class="order-id">ORDER #${String(o.id).padStart(3,'0')}</span></div><div class="order-food">${p.emoji} ${p.name}</div><div class="order-meta">Willing to pay <b>${money(state.prices[p.id])}</b> · ${o.patience}s patience</div><div class="patience"><i style="width:${pct}%"></i></div><div class="serve-row"><button class="serve-btn" data-serve="${o.id}">Serve order ✓</button><span class="tip">${state.upgrades.sign?'✨ Tip boost':'💛 Make them happy'}</span></div></article>`;
+    }).join('');
+    el.querySelectorAll('[data-serve]').forEach(btn=>btn.addEventListener('click',()=>serveOrder(Number(btn.dataset.serve))));
+  }
+  function renderMenu(){
+    $('menuList').innerHTML=products.map(p=>{
+      const unlocked=state.unlocked.includes(p.id),stock=state.stock[p.id]||0,price=state.prices[p.id];
+      if(!unlocked)return `<div class="menu-item locked"><div class="food-icon">🔒</div><div><div class="food-name">${p.name}</div><div class="food-desc">Unlock from Day ${p.unlock} · ${p.desc}</div></div><button class="unlock-btn" data-unlock="${p.id}" ${state.day<p.unlock||state.cash<p.unlockCost?'disabled':''}>Unlock ${money(p.unlockCost)}</button></div>`;
+      return `<div class="menu-item"><div class="food-icon">${p.emoji}</div><div><div class="food-name">${p.name}</div><div class="food-desc">Cost ${money(p.cost)} / serving · <span class="${stock<=3?'stock-low':''}">${stock} portions in stock</span></div><div class="stock-actions"><button class="stock-btn" data-stock="${p.id}" data-qty="5">+5 stock · ${money(p.cost*5)}</button><button class="stock-btn" data-stock="${p.id}" data-qty="10">+10 stock · ${money(p.cost*10)}</button></div></div><div class="menu-controls"><button class="mini-btn" data-price="${p.id}" data-delta="-1" aria-label="Lower price">−</button><div class="price">${money(price)}</div><button class="mini-btn" data-price="${p.id}" data-delta="1" aria-label="Raise price">+</button></div></div>`;
+    }).join('');
+    $('menuList').querySelectorAll('[data-stock]').forEach(btn=>btn.addEventListener('click',()=>buyStock(btn.dataset.stock,Number(btn.dataset.qty))));
+    $('menuList').querySelectorAll('[data-price]').forEach(btn=>btn.addEventListener('click',()=>changePrice(btn.dataset.price,Number(btn.dataset.delta))));
+    $('menuList').querySelectorAll('[data-unlock]').forEach(btn=>btn.addEventListener('click',()=>unlockProduct(btn.dataset.unlock)));
+  }
+  function renderUpgrades(){
+    $('upgradeGrid').innerHTML=upgradeDefs.map(u=>{const owned=!!state.upgrades[u.id];return `<div class="upgrade ${owned?'owned':''}"><div class="upgrade-icon">${u.emoji}</div><div style="min-width:0;flex:1"><strong>${u.name}</strong><p>${u.desc}<br><b>${u.effect}</b>${u.daily?` · ${money(u.daily)}/night`:''}</p><button class="btn ${owned?'btn-soft':'btn-ghost'}" data-upgrade="${u.id}" ${owned||state.cash<u.cost?'disabled':''}>${owned?'✓ Purchased':'Buy · '+money(u.cost)}</button></div></div>`;}).join('');
+    $('upgradeGrid').querySelectorAll('[data-upgrade]').forEach(btn=>btn.addEventListener('click',()=>buyUpgrade(btn.dataset.upgrade)));
+  }
+  function renderLedger(){
+    const d=state.daily;const expenses=(state.upgrades.helper?18:0);const net=d.revenue-d.stockCost;
+    $('ledger').innerHTML=`<div class="ledger-row"><span>💰 Sales tonight</span><b>${money(d.revenue)}</b></div><div class="ledger-row"><span>📦 Stock purchased</span><b>− ${money(d.stockCost)}</b></div><div class="ledger-row"><span>🧑‍🍳 Helper wages / night</span><b>− ${money(expenses)}</b></div><div class="ledger-row"><span>🧾 Orders served</span><b>${d.served}</b></div><div class="ledger-row"><span>💨 Customers missed</span><b>${d.missed}</b></div><div class="ledger-row total"><span>Tonight's trading margin</span><b>${money(net)}</b></div>`;
+  }
+  function renderMilestone(){
+    const goals=[{name:'Become a market favourite',desc:'Reach 4.0 reputation stars.',done:state.rep>=4,progress:clamp(state.rep/4*100,0,100),label:state.rep.toFixed(1)+' / 4.0 ⭐'},{name:'Grow your little empire',desc:'Build your cash balance to RM 1,000.',done:state.cash>=1000,progress:clamp(state.cash/1000*100,0,100),label:money(state.cash)+' / RM 1,000'},{name:'Expand the menu',desc:'Unlock at least 4 food and drink items.',done:state.unlocked.length>=4,progress:clamp(state.unlocked.length/4*100,0,100),label:state.unlocked.length+' / 4 items'}];
+    const goal=goals.find(g=>!g.done)||{name:'The local food legend',desc:'Keep growing. Your next target is RM 2,500 cash.',done:false,progress:clamp(state.cash/2500*100,0,100),label:money(state.cash)+' / RM 2,500'};
+    $('milestone').innerHTML=`<div style="display:flex;align-items:center;justify-content:space-between;gap:8px"><b style="font-size:13px">${goal.done?'🎉 All milestones cleared!':goal.name}</b><span class="section-tag">${goal.done?'COMPLETE':'NEXT GOAL'}</span></div><p style="font-size:10px;color:var(--muted);margin:6px 0 9px">${goal.desc}</p><div class="progress"><i style="width:${goal.progress}%"></i></div><div style="font-size:10px;color:var(--muted);text-align:right;margin-top:5px;font-weight:900">${goal.label}</div>`;
+  }
+  function render(){renderStats();renderMarket();renderOrders();renderMenu();renderUpgrades();renderLedger();renderMilestone();}
+  function buyStock(id,qty){const p=products.find(x=>x.id===id);const cost=p.cost*qty;if(state.cash<cost){toast('Not enough cash for that stock.');beep(180);return;}state.cash-=cost;state.stock[id]+=qty;if(state.shift==='open')state.daily.stockCost+=cost;else state.pendingStockCost=(state.pendingStockCost||0)+cost;save();render();toast(`${qty} portions of ${p.name} added to stock.`);beep(520);}
+  function changePrice(id,delta){const p=products.find(x=>x.id===id);const next=clamp(state.prices[id]+delta,Math.ceil(p.cost+1),Math.ceil(p.base*2.1));state.prices[id]=next;save();render();toast(`${p.name} price set to ${money(next)}.`);}
+  function unlockProduct(id){const p=products.find(x=>x.id===id);if(state.day<p.unlock){toast(`Available from Day ${p.unlock}.`);return;}if(state.cash<p.unlockCost){toast('Not enough cash to unlock this recipe.');return;}state.cash-=p.unlockCost;state.unlocked.push(id);state.stock[id]=5;if(state.shift==='open')state.daily.stockCost+=p.unlockCost;else state.pendingStockCost=(state.pendingStockCost||0)+p.unlockCost;save();render();toast(`${p.name} is now on your menu! 5 starter portions added.`);beep(740);}
+  function buyUpgrade(id){const u=upgradeDefs.find(x=>x.id===id);if(state.upgrades[id])return;if(state.cash<u.cost){toast('Not enough cash for this upgrade.');return;}state.cash-=u.cost;state.upgrades[id]=true;save();render();toast(`${u.name} installed. Business is looking up!`);beep(800,.12);}
+  function chooseProduct(){const choices=activeProducts().filter(p=>state.stock[p.id]>0);if(!choices.length)return null;const weighted=choices.map(p=>({p,w:p.demand}));let total=weighted.reduce((a,x)=>a+x.w,0),r=Math.random()*total;for(const x of weighted){r-=x.w;if(r<=0)return x.p;}return weighted[0].p;}
+  function spawnOrder(){if(state.shift!=='open'||state.orders.length>=maxQueue())return;const p=chooseProduct();if(!p){toast('You are out of food stock! Restock your menu.');return;}const id=state.nextOrderId++;state.orders.push({id,name:names[Math.floor(Math.random()*names.length)],product:p.id,patience:patience()});renderOrders();$('queueCount').textContent=state.orders.length+' / '+maxQueue()+' WAITING';beep(390,.05);}
+  function serveOrder(id){if(state.shift!=='open')return;const index=state.orders.findIndex(o=>o.id===id);if(index<0)return;const o=state.orders[index],p=products.find(x=>x.id===o.product);if(state.stock[p.id]<=0){toast(`Out of ${p.name}! Restock first.`);return;}state.stock[p.id]--;
+    const price=state.prices[p.id];const quality=Math.max(0,o.patience/patience());const tip=(quality>.7?(.7+(state.upgrades.sign?.25:0)):(quality>.35?.25:.05))*(state.event.tip||1);const tipRM=Math.round(tip*100)/100;const earned=price+tipRM;
+    state.cash+=earned;state.daily.revenue+=earned;state.totalRevenue+=earned;state.daily.served++;state.served++;state.rep=clamp(state.rep+(quality>.5?.035:.015)+(state.upgrades.sign?.008:0),1,5);state.orders.splice(index,1);state.highestCash=Math.max(state.highestCash,state.cash);save();render();toast(`${p.name} served! +${money(earned)}${tipRM>0?' (includes tip)':''}`);beep(quality>.5?720:480,.08);
+  }
+  function missOrder(index){const o=state.orders.splice(index,1)[0];if(!o)return;state.missed++;state.daily.missed++;state.rep=clamp(state.rep-.075,1,5);toast(`${o.name} left unhappy. Reputation −0.1 ⭐`);beep(160,.12);}
+  function startShift(){if(state.shift==='open'){endShift(true);return;}if(!activeProducts().some(p=>state.stock[p.id]>0)){toast('Restock at least one menu item before opening.');return;}
+    state.shift='open';state.time=SHIFT_SECONDS;state.orders=[];state.daily={revenue:0,stockCost:state.pendingStockCost||0,expenses:0,served:0,missed:0};state.pendingStockCost=0;state.marketVisits++;save();render();toast('Gerai dibuka! Let the night begin.');beep(660,.12);runClock()}
+  function runClock(){let elapsed=SHIFT_SECONDS-state.time;
+    if(tickHandle)clearInterval(tickHandle);
+    tickHandle=setInterval(()=>{if(state.shift!=='open'){clearInterval(tickHandle);tickHandle=null;return;}if(document.hidden)return;state.time--;elapsed++;
+      state.orders.forEach(o=>o.patience--);for(let i=state.orders.length-1;i>=0;i--){if(state.orders[i].patience<=0)missOrder(i);}
+      if(elapsed===2||elapsed%Math.max(3,Math.round(spawnInterval()))===0)spawnOrder();
+      if(state.time<=0){endShift(false);return;}save();renderMarket();renderOrders();renderStats();renderLedger();
+    },1000);
+  }
+  function endShift(early){if(state.shift!=='open')return;if(tickHandle){clearInterval(tickHandle);tickHandle=null;}state.shift='closed';const unserved=state.orders.length;state.missed+=unserved;state.daily.missed+=unserved;state.rep=clamp(state.rep-unserved*.04,1,5);state.orders=[];
+    const rent=20;const wages=state.upgrades.helper?18:0;const expenses=rent+wages;state.cash-=expenses;state.daily.expenses=expenses;state.cash=Math.max(0,state.cash);state.day++;state.level=1+Math.floor(state.served/12);state.highestCash=Math.max(state.highestCash,state.cash);const summary={revenue:state.daily.revenue,stock:state.daily.stockCost,expenses,served:state.daily.served,missed:state.daily.missed,net:state.daily.revenue-state.daily.stockCost-expenses,early};state.daily={revenue:0,stockCost:0,expenses:0,served:0,missed:0};
+    state.event=events[Math.floor(Math.random()*events.length)];state.weather=weathers[Math.floor(Math.random()*weathers.length)];save();render();showSummary(summary);}
+  function showSummary(s){$('modalContent').innerHTML=`<div class="modal-icon">${s.net>=0?'🧾':'🌙'}</div><div class="section-tag" style="display:inline-block">MARKET NIGHT COMPLETE</div><h2 id="modalTitle">Good work, boss!</h2><p>${s.early?'You closed your stall early.':'The market is winding down.'} Here is how your gerai performed tonight.</p><div class="summary-grid"><div class="summary-cell"><small>Sales & tips</small><b>${money(s.revenue)}</b></div><div class="summary-cell"><small>Orders served</small><b>${s.served}</b></div><div class="summary-cell"><small>Missed customers</small><b>${s.missed}</b></div><div class="summary-cell"><small>Net after costs</small><b style="color:${s.net>=0?'var(--green)':'var(--red)'}">${s.net>=0?'+':''}${money(s.net)}</b></div></div><p>Night costs include RM 20 market rent${state.upgrades.helper?' and RM 18 helper wages':''}. Restock, tweak your prices and come back stronger tomorrow.</p><div class="modal-actions"><button class="btn btn-primary" id="continueBtn">Prepare for Day ${state.day} →</button></div>`;$('modalBackdrop').classList.add('show');$('continueBtn').addEventListener('click',()=>$('modalBackdrop').classList.remove('show'));}
+  function resetGame(){if(!confirm('Start a new game? Your saved Runcit Ali progress will be erased.'))return;if(tickHandle)clearInterval(tickHandle);state=freshState();save();render();$('modalBackdrop').classList.remove('show');toast('Fresh start! Your first gerai is ready.');}
+  $('shiftBtn').addEventListener('click',startShift);$('resetBtn').addEventListener('click',resetGame);$('soundBtn').addEventListener('click',()=>{soundOn=!soundOn;$('soundBtn').textContent=soundOn?'🔊 Sound':'🔇 Muted';if(soundOn)beep();});
+  $('modalBackdrop').addEventListener('click',e=>{if(e.target===$('modalBackdrop'))$('modalBackdrop').classList.remove('show');});
+  // Choose the opening-night flavour on a brand-new save, then persist it.
+  if(!(()=>{try{return localStorage.getItem(SAVE_KEY)}catch{return null}})()){state.event=events[0];state.weather=weathers[0];save();}
+  render();if(state.shift==='open')runClock()
+  window.addEventListener('pagehide',save)
+})();
+</script>
+</body>
+</html>
