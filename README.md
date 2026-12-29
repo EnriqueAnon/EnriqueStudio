@@ -2,7 +2,7 @@
 
 **Play. Create. Explore.**
 
-Enrique Studio brings together four browser games and 122 tools. The static sunset banner on the homepage leads to two separate libraries, so visitors can jump straight into a game or search for a tool.
+Enrique Studio brings together five browser games and 122 tools. The static sunset banner on the homepage leads to two separate libraries, so visitors can jump straight into a game or search for a tool.
 
 The site uses plain HTML, CSS and JavaScript. It runs on GitHub Pages without a build step, database or API keys.
 
@@ -18,6 +18,7 @@ The site uses plain HTML, CSS and JavaScript. It runs on GitHub Pages without a 
 
 | Game | How to play |
 | --- | --- |
+| RM10 to Millionaire | Work shifts, build businesses and reach RM 1 million in cash. |
 | Lepak Fishing | Tap Cast, tap Hook, then hold to reel. Enable assisted reeling under Help. |
 | Gerai Rush | Match food and drink orders in 60 seconds. Keep a streak going for bonus points. |
 | Pasar Malam Tycoon | Start with RM250, buy stock, set prices and serve customers at a Malaysian night market. Reinvest your earnings in stall upgrades. |
@@ -39,7 +40,7 @@ The site uses plain HTML, CSS and JavaScript. It runs on GitHub Pages without a 
 ## Publish on GitHub Pages
 
 1. If you downloaded a ZIP, extract it first.
-2. Place all four HTML files and this README together at the repository root. Keep the filenames lowercase for the HTML files.
+2. Place all five HTML files and this README together at the repository root. Keep the filenames lowercase for the HTML files.
 3. Commit the files to the branch you want to publish, usually `main`.
 4. In **Settings → Pages**, select **Deploy from a branch**, choose that branch and `/ (root)`, then save.
 5. Once deployment finishes, open the URL shown in **Settings → Pages**. Check that both homepage buttons open their respective libraries.
@@ -62,6 +63,7 @@ To share a specific game or tool after deployment, append its path to the publis
 
 | Destination | Relative path |
 | --- | --- |
+| RM10 to Millionaire | `games.html#rm10` or open million.html offline |
 | Lepak Fishing | `games.html#lepak-fishing` or open lepak.html offline |
 | Gerai Rush | `games.html#gerai-rush` |
 | Pasar Malam Tycoon | `games.html#pasar-malam-tycoon` |
@@ -85,6 +87,6 @@ Malaysian payroll, tax and finance tools provide estimates based on supplied inp
 
 ## Release checks
 
-Before publishing changes, test the navigation on desktop and mobile, launch all four games, and reopen a tool from its direct URL. Check at least one file export and one model download on a compatible device.
+Before publishing changes, test the navigation on desktop and mobile, launch all five games, and reopen a tool from its direct URL. Check at least one file export and one model download on a compatible device.
 
 To report a bug, include the page URL, browser, device, steps to reproduce and expected result. Use sample data instead of private files or financial records.

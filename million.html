@@ -1,0 +1,77 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>RM10 to Millionaire · Enrique Studio</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 75% 0,#483679,transparent 65%),#0b1023;color:#fff;font:15px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;min-height:100dvh}main{max-width:760px;margin:auto;padding:12px 12px calc(12px + env(safe-area-inset-bottom))}header,.line,.row,nav{display:flex;align-items:center;justify-content:space-between;gap:8px}header{margin-bottom:10px}h1,h2,h3,p{margin:0}h1{font-size:clamp(17px,4.6vw,24px);letter-spacing:-.05em}small,.sub{display:block;color:#c3c9e2;font-size:13px;line-height:1.45}strong{color:#8ef4ce}small.cap{color:#ffd496;font-size:10px;letter-spacing:2px;font-weight:750}button,article,nav,dialog,.row{background:linear-gradient(130deg,#fff1,#ffffff09);border:1px solid #ffffff24;border-radius:20px;box-shadow:inset 0 1px #ffffff12}button{min-height:46px;font:inherit;font-size:14px;font-weight:650;color:white;padding:9px 14px;cursor:pointer;touch-action:manipulation;transition:transform .18s}button:active{transform:scale(.96)}button:disabled{color:#bbc0d2;background:#ffffff08;cursor:default}button:focus-visible{outline:3px solid gold}.primary:enabled,nav [aria-pressed=true]{background:linear-gradient(155deg,#b0ffe2,#61d9bc);color:#0c3031}article{overflow:hidden;position:relative;background:#171f3b}canvas{display:block;width:100%;height:clamp(115px,22vh,185px);image-rendering:pixelated}.balance{position:absolute;top:0;left:0;width:100%;padding:15px;background:linear-gradient(110deg,#111434ef,transparent 84%);height:calc(100% - 48px)}#money{font-size:clamp(27px,6vw,40px);font-weight:740;letter-spacing:-.055em;margin:4px 0;text-shadow:0 2px 10px #17142c}.balance small{color:white}#goal{width:46%;height:5px;border-radius:6px;background:#fff3;margin-top:9px;overflow:hidden}#goal i{display:block;height:100%;background:#ffdc95}.line{padding:10px 13px;min-height:48px;font-size:13px}.line b{color:#ffdc95}#news{font-size:13px;line-height:1.45;padding:10px 4px;color:#e0e6ff}nav{padding:4px;gap:2px;background:#ffffff0c}nav button{flex:1;border:none;box-shadow:none;background:none;padding:6px 1px}#list{display:grid;gap:8px;margin:10px 0}.row{padding:12px;min-width:0}.row button{flex:none;min-width:91px}.row b{font-size:15px;letter-spacing:-.02em}.row small{margin-top:3px}footer{position:sticky;bottom:0;padding:7px 0 max(7px,env(safe-area-inset-bottom));background:#10152ae8;backdrop-filter:blur(16px);display:flex;gap:6px;border-radius:18px}footer button{flex:1}#end{background:linear-gradient(140deg,#ffdf9f,#ffb57c);color:#34192c}dialog{background:#1a2141;color:white;width:min(92%,420px);padding:22px;max-height:88dvh}dialog::backdrop{background:#06091dcc;backdrop-filter:blur(7px)}dialog p{line-height:1.55;color:#dce3ff;margin:12px 0}dialog button{margin:4px}#alert{color:#ffcf90}#log{font-size:13px;min-height:19px;color:#94f6d6;margin:7px 3px} @media(min-width:650px){#list{grid-template-columns:1fr 1fr}.row:only-child{grid-column:1/-1}}@media(max-width:370px){main{padding:7px}.row{padding:9px}.row button{min-width:78px;padding:8px}.row small{font-size:12px}nav button{font-size:13px}}@media(max-height:520px) and (orientation:landscape){main{display:grid;grid-template-columns:38% 1fr;gap:8px;max-width:900px}header,footer{grid-column:1/-1;margin:0}#list{grid-template-columns:1fr}canvas{height:136px}.line{flex-wrap:wrap}}@media(prefers-reduced-motion:reduce){button{transition:none}}
+</style>
+<main><header><div><small class="cap">ENRIQUE STUDIO · 05</small><h1>RM10 to Millionaire</h1></div><button data-a="help">How to play</button></header>
+<div><article><canvas width="360" height="116" aria-label="Kuala Lumpur skyline at sunset"></canvas><div class="balance"><small class="cap">CASH ON HAND</small><div id="money"></div><small id="next"></small><div id="goal"><i></i></div></div><div class="line"><b id="day"></b><span id="moves"></span><strong id="income"></strong></div></article><div id="news"></div><small id="alert"></small></div>
+<div><nav></nav><div id="log" role="status"></div><div id="list"></div></div>
+<footer><button id="end" data-a="end"></button><button id="skip" data-a="skip">Run 3 days</button></footer></main><dialog></dialog>
+<script>
+const $=q=>document.querySelector(q),money=n=>'RM '+n.toLocaleString('en-MY'),key='enrique.million.v1'
+const shops=[['Kopi cart',40,13],['Nasi lemak stall',160,49],['Rider fleet',640,175],['Kedai runcit',2400,630],['Kopitiam',9000,2150],['Parcel hub',34000,7600],['Penang hotel',120000,25500],['KL tower',360000,70000]]
+const jobs=[['Pack parcels',0,15],['Deliver lunch',60,38],['Shoot café photos',350,105],['Plan a night market',1800,320],['Run a product launch',8500,950],['Pitch a brand deal',40000,3100],['Host a trade fair',150000,9500]]
+const events=[['Lunch rush','Food stalls earn 50% more.',[0,1,4]],['Monsoon rain','Delivery businesses earn double.',[2,5]],['Payday','All shifts pay double.',[]],['Local festival','Shops and hotels earn 50% more.',[3,6]],['Quiet streets','Business income falls by 20%.',[]],['City conference','Hotels and offices earn double.',[6,7]],['Sunday crowd','Every business earns 25% more.',[]]]
+const fresh=()=>({cash:10,day:1,left:3,peak:10,units:shops.map(()=>0),boost:[],won:0,best:0,history:[],jobs:0})
+let s=fresh(),tab='Work',note='Two parcel shifts buy your first kopi cart.'
+try{let raw=localStorage.getItem(key);if(raw){s=JSON.parse(raw);note='Welcome back. Your run is saved here.'}}catch{}
+const eventAt=d=>(d-1)%7,price=i=>shops[i][1]*(1+s.units[i]),base=i=>shops[i][2]*s.units[i]*(s.units[i]+1)/2
+function earn(i){let e=eventAt(s.day),f=e===4?.8:e===6?1.25:events[e][2].includes(i)?([1,5].includes(e)?2:1.5):1;return Math.round(base(i)*f*(s.boost.includes(i)?1.75:1))}
+const daily=()=>shops.reduce((a,_,i)=>a+earn(i),0),pay=i=>jobs[i][2]*(eventAt(s.day)===2?2:1)
+function button(a,t,off=false){return '<button class="primary" data-a="'+a+'" '+(off?'disabled':'')+'>'+t+'</button>'}
+const row=(a,b,c='')=>'<div class="row"><div><b>'+a+'</b><small>'+b+'</small></div>'+c+'</div>'
+function modal(title,txt,buttons=''){let d=$('dialog');d.innerHTML='<h2>'+title+'</h2><p>'+txt+'</p>'+buttons+button('close','Continue');if(!d.open)d.showModal()}
+function draw(){
+ let g=$('canvas').getContext('2d'),r=(x,y,w,h,c)=>{g.fillStyle=c;g.fillRect(x,y,w,h)},grad=g.createLinearGradient(0,0,0,116)
+ ;['#473581','#af5891','#ffa475','#462752'].forEach((v,i)=>grad.addColorStop(i/3,v));r(0,0,360,116,grad)
+ for(let j=-20;j<=20;j++){let w=Math.floor(Math.sqrt(400-j*j));r(288-w,58+j,w*2,1,'#ffe5a5')}
+ for(let i=0;i<47;i++)r(i*103%360,i*i*31%55,1,1,'#ffe5bc')
+ for(let layer=0;layer<2;layer++)for(let i=0;i<31;i++){let x=i*13-layer*4,y=48+(i*41%32)+layer*20;r(x,y,12,116-y,layer?'#262044':'#583762');for(let j=y+4;j<110;j+=5)for(let k=2;k<11;k+=4)if((j*k+i)%7<3)r(x+k,j,2,2,'#ffbc8666')}
+ for(let x of [223,250]){r(x,9,1,40,'#f5dcbb');for(let i=0;i<12;i++){let w=Math.min(9,2+i);r(x-w,23+i*6,w*2,6,'#292449');r(x-w,23+i*6,w*2,1,'#c6b0ca');r(x-w+2,25+i*6,2,3,'#ffc681')}}
+ r(231,58,11,4,'#302347');r(0,102,360,14,'#12152e')
+ s.units.forEach((u,i)=>{if(u){let x=158+i*24;r(x,94-u*4,21,15+u*4,'#694067');r(x-1,90-u*4,23,5,['#ffd077','#73dac5','#fc8f8c'][i%3]);for(let n=0;n<u;n++)r(x+3,98-n*4,14,2,'#ffd898')}})
+}
+function render(){
+ let e=eventAt(s.day),goal=[100,1000,10000,100000,1000000].find(n=>n>s.peak)||1000000
+ $('#money').textContent=money(s.cash);$('#next').textContent=s.won?'Millionaire · Day '+s.won:'Next milestone · '+money(goal)
+ $('#goal i').style.width=Math.min(100,s.cash/goal*100)+'%'
+ $('#day').textContent='Day '+s.day;$('#moves').textContent=s.left+'/3 shifts';$('#income').textContent='+'+money(daily())+' tonight'
+ $('#news').innerHTML='<b>'+events[e][0]+'</b> · '+events[e][1]+'<small>Tomorrow · '+events[(e+1)%7][0]+'</small>'
+ $('nav').innerHTML=['Work','Build','Boost','Stats'].map(t=>'<button aria-pressed="'+(tab===t)+'" data-a="'+t+'">'+t+'</button>').join('')
+ $('#log').textContent=note;$('#end').textContent='End day · +'+money(daily());$('#skip').hidden=!daily()
+ let html=''
+ if(tab==='Work'){
+ let top=jobs.filter(j=>s.peak>=j[1]).length-1
+ html=row(jobs[top][0],'Best available job · 1 shift',button('j'+top,'+'+money(pay(top)),!s.left))
+ if(jobs[top+1])html+=row(jobs[top+1][0],'Unlock at '+money(jobs[top+1][1])+' peak cash','🔒')
+ if(s.cash>=40&&!s.units[0])html+=row('Open a kopi cart','Earn every night, even when you skip days.',button('Build','Build'))
+ }
+ if(tab==='Build')shops.forEach(([name,c,p],i)=>{let u=s.units[i];if(i&&!u&&!s.units[i-1])return
+ html+=row(name+(u?' · Lv '+u:''),(u?money(earn(i))+' tonight · ':'')+(u===4?'Fully upgraded':'+'+money(p*(u+1))+'/day base'),u===4?'★':button('b'+i,money(price(i)),s.cash<price(i)))})
+ if(tab==='Boost')html=s.units.map((u,i)=>u?row(shops[i][0],money(earn(i))+' tonight · 1 shift',button('p'+i,s.boost.includes(i)?'Active':'+75%',!s.left||s.boost.includes(i))):'').join('')||row('No business yet','Open a kopi cart for RM 40 to run promotions.',button('Build','Build'))
+ if(tab==='Stats')html=row('Peak cash',money(s.peak)+' · '+s.jobs+' shifts worked')+row('Fastest million',s.best?'Day '+s.best:'Reach RM 1,000,000 in cash',button('reset','Restart'))+s.history.map(x=>row('Day '+x[0]+' · '+events[eventAt(x[0])][0],'Business income · '+money(x[1]))).join('')
+ $('#list').innerHTML=html;draw()
+ try{localStorage.setItem(key,JSON.stringify(s))}catch{$('#alert').textContent='Storage unavailable. Progress lasts for this session.'}
+}
+function play(a){
+ let i=Number(a.slice(1)),d=$('dialog')
+ if(a==='close'){d.close();return}
+ if(a==='help')return modal('From RM 10 to RM 1M','Work three shifts per day. Buy your first cart for RM 40 under Build. Each new business unlocks the next one. Upgrades cost cash but use no shifts.</p><p>Spend a shift on Boost to raise one business’s income by 75% tonight. End day collects profits and discards unused shifts. Run 3 days skips work and collects three nights of income.</p><p>Reach RM 1 million in cash as early as possible. Your best time stays on this device.')
+ if(a==='reset')return modal('Restart this run?','Your cash and businesses will reset. Your fastest time stays.',button('yes','Restart'))
+ if(a==='yes'){d.close();s={...fresh(),best:s.best};tab='Work';note='New run · start with two parcel shifts.'}
+ else if(['Build','Work','Stats','Boost'].includes(a)){tab=a;note={Work:'Better jobs unlock as your peak cash rises.',Build:'Buy a business to reveal the next one.',Boost:'Each promotion lasts until tonight.',Stats:'Your last seven payouts appear below.'}[a]}
+ else if(a[0]==='j'&&s.left&&jobs[i]&&jobs[i][1]<=s.peak){s.cash+=pay(i);s.left--;s.jobs++;note=s.cash>=40&&!s.units[0]?'Cart unlocked! Tap Build to earn nightly.':!s.left?'Shifts complete. End the day to refresh.':'Earned '+money(pay(i))+' this shift.'}
+ else if(a[0]==='b'&&shops[i]&&s.units[i]<4&&(!i||s.units[i-1])&&s.cash>=price(i)){s.cash-=price(i);s.units[i]++;note=shops[i][0]+' now earns '+money(earn(i))+' tonight.'}
+ else if(a[0]==='p'&&s.left&&s.units[i]&&!s.boost.includes(i)){s.left--;s.boost.push(i);note='Promotion live until tonight.'}
+ else if(a==='end'||(a==='skip'&&daily())){
+ let sum=0,n=0
+ for(let j=0;j<(a==='skip'?3:1);j++){let v=daily();sum+=v;s.cash+=v;s.history.unshift([s.day,v]);s.history.length=Math.min(7,s.history.length);s.left=3;s.boost=[];n++
+ if(!s.won&&s.cash>=1e6)break;s.day++}
+ note='Collected '+money(sum)+' over '+n+(n===1?' night.':' nights.')
+ }else return
+ s.peak=Math.max(s.peak,s.cash)
+ if(!s.won&&s.cash>=1e6){s.won=s.day;s.best=Math.min(s.best||Infinity,s.day);modal('Millionaire!','You turned RM 10 into '+money(s.cash)+' in '+s.won+' days. Your record is '+s.best+' days.',button('yes','Play again'));if(s.history[0]?.[0]===s.day)s.day++}
+ render()
+}
+document.onclick=e=>{let b=e.target.closest('[data-a]');if(b&&!b.disabled)play(b.dataset.a)}
+render()
+</script></html>
