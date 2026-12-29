@@ -1,0 +1,84 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Last Train KL · Enrique Studio</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#fff;background:radial-gradient(ellipse at 80% 0,var(--glow),transparent 65%),#0c1020;font:15px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;min-height:100dvh;color-scheme:dark}main{max-width:680px;margin:auto;padding:12px 12px max(14px,env(safe-area-inset-bottom))}header,.row,.stats,nav{display:flex;align-items:center;justify-content:space-between;gap:7px}h1,h2,p{margin:0}h1{font-size:23px;letter-spacing:-1px}h2{font-size:19px;letter-spacing:-.6px}small{display:block;color:#d1d7eb;font-size:12px;line-height:1.45;font-weight:500}header small{letter-spacing:2px;font-size:10px;color:var(--accent);font-weight:750}button,.card,dialog,figure{background:linear-gradient(140deg,#ffffff17,#ffffff07);border:1px solid #ffffff28;border-radius:18px;box-shadow:inset 0 1px #fff1}button{color:inherit;font:650 14px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;padding:9px;min-height:46px;cursor:pointer;touch-action:manipulation;transition:transform .15s;overflow-wrap:anywhere}button:active{transform:scale(.96)}button:focus-visible{outline:3px solid gold}button:disabled{opacity:.6;cursor:default}.go:enabled,[aria-pressed=true]{background:var(--accent);color:#101d29}.go small,[aria-pressed=true] small{color:inherit}figure{margin:11px 0 0;overflow:hidden;position:relative;background:#151a32}canvas{display:block;width:100%;image-rendering:pixelated}.stats{padding:10px 12px;font-size:13px;font-weight:650}.stats span:last-child,b{color:var(--accent)}#notice{font-size:14px;line-height:1.4;padding:10px 2px;min-height:40px}nav{margin-bottom:9px;gap:4px}nav button,.row>button{flex:1}nav button{padding:5px 2px;font-size:13px}.card{padding:12px;margin-bottom:9px}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}.grid button{padding:10px 3px}.grid button small{margin-top:4px}.icon{display:block;font-size:27px;margin-bottom:4px}.stack{display:grid;gap:7px}.card p,dialog p{line-height:1.5;margin:8px 0;color:#e0e3f2}dialog{width:min(92%,430px);max-height:87dvh;background:#1b223cee;backdrop-filter:blur(25px);padding:20px}dialog::backdrop{background:#040717b8}dialog button{margin:4px 2px}.full{width:100%}#warn{color:#ffbc91}progress{width:100%;height:9px;accent-color:var(--accent)}@media(max-width:355px){main{padding:7px}button{font-size:13px}.stats{font-size:12px;padding:9px 6px}.grid{gap:4px}nav button{font-size:12px}}@media(orientation:landscape) and (max-height:540px){main{display:grid;grid-template-columns:39% 1fr;gap:10px;max-width:980px}header{grid-column:1/-1}figure{margin:0}.icon{font-size:19px}.card{padding:8px}.grid button{padding:6px 2px}}@media(prefers-reduced-motion:reduce){button{transition:none}}
+</style>
+<body style="--accent:#ffbb8c;--glow:#482439"><main><header><div><small>ENRIQUE STUDIO · 07</small><h1>Last Train KL</h1></div><button data-id="help">How to play</button></header><div><figure><canvas width=320 height=130 aria-label="Last Train KL scene"></canvas><div class=stats></div></figure><div id=notice role=status></div><small id=warn></small></div><div id=ui></div></main><dialog></dialog>
+<script>
+'use strict'
+const $=q=>document.querySelector(q),ui=$('#ui'),dlg=$('dialog'),key='enrique.07.v1',ctx=$('canvas').getContext('2d')
+function load(seed){try{return JSON.parse(localStorage.getItem(key))||seed}catch{return seed}}
+function save(){try{localStorage.setItem(key,JSON.stringify(s))}catch{$('#warn').textContent='Storage unavailable · session only'}}
+function btn(id,t,cl='',off=false){return '<button data-id="'+id+'" class="'+cl+'" '+(off?'disabled':'')+'>'+t+'</button>'}
+const sm=t=>'<small>'+t+'</small>',icon=t=>'<span class=icon>'+t+'</span>',card=t=>'<div class=card>'+t+'</div>',row=t=>'<div class=row>'+t+'</div>',grid=t=>'<div class=grid>'+t+'</div>'
+function info(a,b,c){$('.stats').innerHTML=[a,b,c].map(t=>'<span>'+t+'</span>').join('');$('#notice').textContent=note;save()}
+function pop(title,body,extra=''){dlg.innerHTML='<h2>'+title+'</h2><p>'+body+'</p>'+extra+btn('close','Continue','go');if(!dlg.open)dlg.showModal()}
+document.onclick=e=>{let b=e.target.closest('button[data-id]');if(!b||b.disabled)return;let id=b.dataset.id;if(id==='close'){dlg.close();return}if(id==='help'){pop('Last Train KL',help);return}if(id==='reset'){pop('Start over?','This removes your current run.',btn('new','Restart'));return}if(id==='new')dlg.close();act(id)}
+function art(c,k,v=0,a=0){
+ const r=(x,y,w,h,col)=>{c.fillStyle=col;c.fillRect(Math.floor(x),Math.floor(y),w,h)},txt=(str,x,y,col='#fff',size=8)=>{c.fillStyle=col;c.font='bold '+size+'px monospace';c.fillText(str,x,y)},g=c.createLinearGradient(0,0,0,130)
+ let colors=[['#569fc0','#ffdd93','#6baf69'],['#080c21','#263452','#0b1021'],['#442e72','#e07178','#211938']][k]
+ colors.forEach((x,i)=>g.addColorStop(i/2,x));r(0,0,320,130,g)
+ if(k===0){
+ for(let y=-13;y<=13;y++){let w=Math.floor(Math.sqrt(169-y*y));r(237-w,31+y,w*2,1,'#fff3ba')}
+ for(let i=0;i<6;i++){r(i*63,14+i*13%25,32,3,'#fff8');r(i*63+7,10+i*13%25,14,5,'#fff8')}
+ for(let j=0;j<2;j++)for(let x=0;x<320;x++){let y=Math.floor(52+11*j+9*Math.sin(x*.043+j)+4*Math.sin(x*.11));r(x,y,1,86-y,j?'#38766a':'#59918a')}
+ r(0,80,320,50,'#8fc465');for(let i=0;i<105;i++)r(i*79%320,81+i*31%49,4,1,'#bdda71')
+ for(let x of [10,31,149,289,305]){r(x,42,4,45,'#663d32');for(let j=-20;j<=20;j++)r(x+j,38+j*j*.035,2,6,'#185746');for(let j=-10;j<=10;j++)r(x+j,35+j*j*.15,2,6,'#317448')}
+ r(45,72,82,17,'#482d31');r(41,52,90,29,'#b16a3e');for(let x=44;x<131;x+=6)r(x,53,2,28,'#965035')
+ for(let i=0;i<21;i++)r(56-i,31+i,60+i*2,2,v?'#246a78':'#a63e32')
+ r(32,52,108,3,'#592e32');r(78,61,16,20,'#452635');for(let x of [51,105])r(x,61,15,12,'#ffdc83')
+ for(let i=0;i<6;i++)r(76-i*2,81+i*3,20+4*i,2,'#f5bc7c')
+ if(v){r(125,61,22,24,'#f8c586');r(122,55,28,6,'#256274')}
+ for(let i=0;i<6;i++){let x=172+i%3*44,y=81+Math.floor(i/3)*23;r(x,y,38,19,'#75503d');r(x+2,y+2,34,14,'#a36942');if(a[i])for(let j=0;j<3;j++){r(x+6+j*11,y+3,3,9,'#346537');r(x+3+j*11,y+3,8,4,'#c8ee62');if(a[i].n<=0)r(x+4+j*11,y,6,5,['#a9eb78','#ff4848','#ffdb56'][a[i].i])}}
+ for(let i=0;i<(a.hens||0);i++){r(15+i*18,100+i%2*10,11,8,'white');r(23+i*18,97+i%2*10,4,5,'#ff5949')}
+ }else if(k===1){
+ r(0,0,320,10,'#070c18');r(0,103,320,27,'#111626')
+ for(let x of [0,238]){r(x,16,82,78,'#46516b');r(x+4,21,74,58,'#060e21');for(let j=0;j<10;j++){let h=10+j*17%29;r(x+5+j*7,79-h,6,h,'#172741');r(x+6+j*7,82-h,2,2,'#f4bb89')}}
+ for(let x of [6,249]){r(x,85,65,14,'#316985');r(x,99,65,8,'#254561');r(x,107,65,4,'#070c16')}
+ r(91,17,138,95,'#63708a');for(let x of [95,162]){r(x,21,63,88,'#343f58');r(x+7,31,49,47,'#071225');r(x+10,34,42,2,'#2c4357');r(x,85,63,4,'#eaa54b')}
+ r(115,3,90,15,'#050b13');txt(v===1?'03 : 13':'00 : 13',136,14,'#ff976f',10)
+ for(let i=0;i<(v===2?2:3);i++){let x=15+i*24;r(x,8,2,17,'#aeb5bd');c.strokeStyle='#f7d496';c.lineWidth=2;c.strokeRect(x-4,24,10,8)}
+ r(260,6,37,13,'#176459');txt(v===3?'← EXIT':'EXIT →',264,15)
+ r(272,64,12,18,'#18101e');r(270,81,16,16,'#18101e');r(275,67,2,2,'#eab697')
+ if(v===4){r(119,47,13,15,'#dce1cb');r(116,61,19,17,'#20242e');r(121,52,3,3,'#111');r(127,52,3,3,'#111')}
+ if(v!==5){r(40,81,19,15,'#e26c43');r(44,77,10,5,'#bd4a3e')}
+ if(v===6)r(95,85,130,4,'#54f5ba')
+ r(91,113,138,3,'#dca751');for(let x of [86,231])r(x,5,3,115,'#b9c6d7')
+ }else{
+ for(let i=0;i<32;i++){let h=i*19%39;r(i*10,61-h,10,h+69,'#241d43');r(i*10+2,65-h,3,2,'#ffcf82')}
+ r(34,18,252,100,'#42223b');r(40,23,240,28,'#172438');txt('M A M A K   2 4',93,42,'#fff3aa',15)
+ for(let i=0;i<24;i++)r(28+11*i,51,11,12,i%2?'#fbba60':'#c85043')
+ r(47,64,226,38,'#7e443c');r(50,66,220,4,'#ffe7a0')
+ for(let i=0;i<6;i++){r(56+i*10,76,6,18,i%2?'#a7e1cb':'#ffb251');r(211+i*9,85,7,9,'#ffe5aa')}
+ r(121,75,18,16,'#cd855f');r(118,72,24,7,'#fff3ca');r(115,90,30,11,'#479c96');r(134,82,2,2,'#20182b')
+ r(30,97,260,19,'#c88956');r(29,96,262,4,'#ffe49d');r(0,116,320,14,'#18132c')
+ for(let i=0;i<Math.min(v+1,5);i++){let x=65+i*46;r(x,101,14,15,'#ce8968');r(x-2,98,17,8,'#362032');r(x-6,114,26,16,['#60c6a9','#e27963','#6c70b7'][i%3])}
+ for(let x of [12,299]){r(x,0,1,23,'#29182b');r(x-6,23,14,20,'#ffad51');r(x-4,25,10,16,'#fff59d')}
+ }}
+const help='Memorise the original carriage. The train stops eight times. Choose Normal if nothing changed, or report the one detail that changed. A wrong answer costs one of three lights. You can consult the original scene twice. Escape with all three lights and no reminders for the secret ending.'
+const labels=['Normal','Clock','Straps','Exit sign','Window','Bag','Door stripe'],diff=['Nothing changed.','The clock jumped to 03:13.','One of the three straps disappeared.','The exit arrow reversed.','Someone appeared in the left door window.','The orange bag vanished.','The amber door stripe turned green.']
+const stops=['Sentul','Titiwangsa','Chow Kit','Medan Tuanku','Bukit Nanas','Raja Chulan','Bukit Bintang','KL Sentral']
+function fresh(old={}){let deck=[0,0,1,2,3,4,5,6];for(let i=7;i;i--){let j=Math.floor(Math.random()*(i+1));[deck[i],deck[j]]=[deck[j],deck[i]]}return {deck,lights:3,n:0,hints:2,mode:'start',ends:old.ends||[],msg:''}}
+let s=load(fresh()),note=''
+function render(){
+ let play=s.mode==='play',end=s.mode==='end',hint=s.mode==='hint',v=play||s.mode==='review'?s.deck[s.n]:0
+ art(ctx,1,v)
+ note=play?'One detail may have changed. What do you see?':hint?'Original carriage · compare carefully.':s.mode==='review'?s.msg:end?s.msg:'00:13 · Everyone left the carriage except you.'
+ info(end?'Terminus':s.mode==='start'?'Platform 0':stops[s.n],Math.min(8,s.n+1)+'/8','Lights '+'●'.repeat(s.lights)+'○'.repeat(3-s.lights))
+ if(s.mode==='start')ui.innerHTML=card('<h2>Memorise this carriage</h2><p>Three straps. An orange bag. Empty door windows. The exit points right. Remember the clock and the amber stripe.</p>'+btn('start','Board the last train','go full'))
+ if(play)ui.innerHTML=grid(labels.slice(1).map((x,i)=>btn('a'+(i+1),x)).join(''))+'<br>'+row(btn('hint','Look back × '+s.hints,'',!s.hints)+btn('a0','Normal','go'))
+ if(hint)ui.innerHTML=btn('start','Return to this stop','full go')
+ if(s.mode==='review')ui.innerHTML=card('<h2>'+stops[s.n]+'</h2><p>'+['The doors close without a sound.','Your reflection stays on the platform.','A ticket slides under your seat.','The speaker whispers your name.','The city outside has gone dark.','You hear footsteps on the roof.','The last passenger wakes up.','The doors slide open.'][s.n]+'</p>'+btn('next',s.lights&&s.n<7?'Next stop':'See ending','full go'))
+ if(end)ui.innerHTML=card('<h2>'+s.msg+'</h2><p>'+(!s.lights?'The platform sign reads Sentul again. You are back where you began.':s.lights===3&&s.hints===2?'You find a brass ticket marked 00:14. At sunrise, the missing passengers step off behind you.':'You step into KL Sentral. Behind you, the train leaves without a driver.')+'</p>'+btn('new','Board again','go full'))
+ ui.innerHTML+=sm('Endings · '+s.ends.length+'/3 '+s.ends.join(' · '))
+}
+function act(a){
+ if(a==='new')s=fresh(s)
+ else if(a==='start')s.mode='play'
+ else if(a==='hint'&&s.hints&&s.mode==='play'){s.hints--;s.mode='hint'}
+ else if(a[0]==='a'&&s.mode==='play'){let v=s.deck[s.n],ok=+a[1]===v;if(!ok)s.lights--;s.msg=(ok?'Correct. ':'Lost one light. ')+diff[v];s.mode='review'}
+ else if(a==='next'&&s.mode==='review'){if(!s.lights||s.n===7){s.mode='end';s.msg=!s.lights?'The loop':s.lights===3&&s.hints===2?'The brass ticket':'First light';if(!s.ends.includes(s.msg))s.ends.push(s.msg)}else{s.n++;s.mode='play'}}
+ render()
+}
+render()
+
+</script></html>

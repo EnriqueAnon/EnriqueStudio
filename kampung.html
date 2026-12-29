@@ -1,0 +1,93 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Kampung Life · Enrique Studio</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#fff;background:radial-gradient(ellipse at 80% 0,var(--glow),transparent 65%),#0c1020;font:15px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;min-height:100dvh;color-scheme:dark}main{max-width:680px;margin:auto;padding:12px 12px max(14px,env(safe-area-inset-bottom))}header,.row,.stats,nav{display:flex;align-items:center;justify-content:space-between;gap:7px}h1,h2,p{margin:0}h1{font-size:23px;letter-spacing:-1px}h2{font-size:19px;letter-spacing:-.6px}small{display:block;color:#d1d7eb;font-size:12px;line-height:1.45;font-weight:500}header small{letter-spacing:2px;font-size:10px;color:var(--accent);font-weight:750}button,.card,dialog,figure{background:linear-gradient(140deg,#ffffff17,#ffffff07);border:1px solid #ffffff28;border-radius:18px;box-shadow:inset 0 1px #fff1}button{color:inherit;font:650 14px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;padding:9px;min-height:46px;cursor:pointer;touch-action:manipulation;transition:transform .15s;overflow-wrap:anywhere}button:active{transform:scale(.96)}button:focus-visible{outline:3px solid gold}button:disabled{opacity:.6;cursor:default}.go:enabled,[aria-pressed=true]{background:var(--accent);color:#101d29}.go small,[aria-pressed=true] small{color:inherit}figure{margin:11px 0 0;overflow:hidden;position:relative;background:#151a32}canvas{display:block;width:100%;image-rendering:pixelated}.stats{padding:10px 12px;font-size:13px;font-weight:650}.stats span:last-child,b{color:var(--accent)}#notice{font-size:14px;line-height:1.4;padding:10px 2px;min-height:40px}nav{margin-bottom:9px;gap:4px}nav button,.row>button{flex:1}nav button{padding:5px 2px;font-size:13px}.card{padding:12px;margin-bottom:9px}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}.grid button{padding:10px 3px}.grid button small{margin-top:4px}.icon{display:block;font-size:27px;margin-bottom:4px}.stack{display:grid;gap:7px}.card p,dialog p{line-height:1.5;margin:8px 0;color:#e0e3f2}dialog{width:min(92%,430px);max-height:87dvh;background:#1b223cee;backdrop-filter:blur(25px);padding:20px}dialog::backdrop{background:#040717b8}dialog button{margin:4px 2px}.full{width:100%}#warn{color:#ffbc91}progress{width:100%;height:9px;accent-color:var(--accent)}@media(max-width:355px){main{padding:7px}button{font-size:13px}.stats{font-size:12px;padding:9px 6px}.grid{gap:4px}nav button{font-size:12px}}@media(orientation:landscape) and (max-height:540px){main{display:grid;grid-template-columns:39% 1fr;gap:10px;max-width:980px}header{grid-column:1/-1}figure{margin:0}.icon{font-size:19px}.card{padding:8px}.grid button{padding:6px 2px}}@media(prefers-reduced-motion:reduce){button{transition:none}}
+</style>
+<body style="--accent:#a5efaf;--glow:#245650"><main><header><div><small>ENRIQUE STUDIO · 06</small><h1>Kampung Life</h1></div><button data-id="help">How to play</button></header><div><figure><canvas width=320 height=130 aria-label="Kampung Life scene"></canvas><div class=stats></div></figure><div id=notice role=status></div><small id=warn></small></div><div id=ui></div></main><dialog></dialog>
+<script>
+'use strict'
+const $=q=>document.querySelector(q),ui=$('#ui'),dlg=$('dialog'),key='enrique.06.v1',ctx=$('canvas').getContext('2d')
+function load(seed){try{return JSON.parse(localStorage.getItem(key))||seed}catch{return seed}}
+function save(){try{localStorage.setItem(key,JSON.stringify(s))}catch{$('#warn').textContent='Storage unavailable · session only'}}
+function btn(id,t,cl='',off=false){return '<button data-id="'+id+'" class="'+cl+'" '+(off?'disabled':'')+'>'+t+'</button>'}
+const sm=t=>'<small>'+t+'</small>',icon=t=>'<span class=icon>'+t+'</span>',card=t=>'<div class=card>'+t+'</div>',row=t=>'<div class=row>'+t+'</div>',grid=t=>'<div class=grid>'+t+'</div>'
+function info(a,b,c){$('.stats').innerHTML=[a,b,c].map(t=>'<span>'+t+'</span>').join('');$('#notice').textContent=note;save()}
+function pop(title,body,extra=''){dlg.innerHTML='<h2>'+title+'</h2><p>'+body+'</p>'+extra+btn('close','Continue','go');if(!dlg.open)dlg.showModal()}
+document.onclick=e=>{let b=e.target.closest('button[data-id]');if(!b||b.disabled)return;let id=b.dataset.id;if(id==='close'){dlg.close();return}if(id==='help'){pop('Kampung Life',help);return}if(id==='reset'){pop('Start over?','This removes your current run.',btn('new','Restart'));return}if(id==='new')dlg.close();act(id)}
+function art(c,k,v=0,a=0){
+ const r=(x,y,w,h,col)=>{c.fillStyle=col;c.fillRect(Math.floor(x),Math.floor(y),w,h)},txt=(str,x,y,col='#fff',size=8)=>{c.fillStyle=col;c.font='bold '+size+'px monospace';c.fillText(str,x,y)},g=c.createLinearGradient(0,0,0,130)
+ let colors=[['#569fc0','#ffdd93','#6baf69'],['#080c21','#263452','#0b1021'],['#442e72','#e07178','#211938']][k]
+ colors.forEach((x,i)=>g.addColorStop(i/2,x));r(0,0,320,130,g)
+ if(k===0){
+ for(let y=-13;y<=13;y++){let w=Math.floor(Math.sqrt(169-y*y));r(237-w,31+y,w*2,1,'#fff3ba')}
+ for(let i=0;i<6;i++){r(i*63,14+i*13%25,32,3,'#fff8');r(i*63+7,10+i*13%25,14,5,'#fff8')}
+ for(let j=0;j<2;j++)for(let x=0;x<320;x++){let y=Math.floor(52+11*j+9*Math.sin(x*.043+j)+4*Math.sin(x*.11));r(x,y,1,86-y,j?'#38766a':'#59918a')}
+ r(0,80,320,50,'#8fc465');for(let i=0;i<105;i++)r(i*79%320,81+i*31%49,4,1,'#bdda71')
+ for(let x of [10,31,149,289,305]){r(x,42,4,45,'#663d32');for(let j=-20;j<=20;j++)r(x+j,38+j*j*.035,2,6,'#185746');for(let j=-10;j<=10;j++)r(x+j,35+j*j*.15,2,6,'#317448')}
+ r(45,72,82,17,'#482d31');r(41,52,90,29,'#b16a3e');for(let x=44;x<131;x+=6)r(x,53,2,28,'#965035')
+ for(let i=0;i<21;i++)r(56-i,31+i,60+i*2,2,v?'#246a78':'#a63e32')
+ r(32,52,108,3,'#592e32');r(78,61,16,20,'#452635');for(let x of [51,105])r(x,61,15,12,'#ffdc83')
+ for(let i=0;i<6;i++)r(76-i*2,81+i*3,20+4*i,2,'#f5bc7c')
+ if(v){r(125,61,22,24,'#f8c586');r(122,55,28,6,'#256274')}
+ for(let i=0;i<6;i++){let x=172+i%3*44,y=81+Math.floor(i/3)*23;r(x,y,38,19,'#75503d');r(x+2,y+2,34,14,'#a36942');if(a[i])for(let j=0;j<3;j++){r(x+6+j*11,y+3,3,9,'#346537');r(x+3+j*11,y+3,8,4,'#c8ee62');if(a[i].n<=0)r(x+4+j*11,y,6,5,['#a9eb78','#ff4848','#ffdb56'][a[i].i])}}
+ for(let i=0;i<(a.hens||0);i++){r(15+i*18,100+i%2*10,11,8,'white');r(23+i*18,97+i%2*10,4,5,'#ff5949')}
+ }else if(k===1){
+ r(0,0,320,10,'#070c18');r(0,103,320,27,'#111626')
+ for(let x of [0,238]){r(x,16,82,78,'#46516b');r(x+4,21,74,58,'#060e21');for(let j=0;j<10;j++){let h=10+j*17%29;r(x+5+j*7,79-h,6,h,'#172741');r(x+6+j*7,82-h,2,2,'#f4bb89')}}
+ for(let x of [6,249]){r(x,85,65,14,'#316985');r(x,99,65,8,'#254561');r(x,107,65,4,'#070c16')}
+ r(91,17,138,95,'#63708a');for(let x of [95,162]){r(x,21,63,88,'#343f58');r(x+7,31,49,47,'#071225');r(x+10,34,42,2,'#2c4357');r(x,85,63,4,'#eaa54b')}
+ r(115,3,90,15,'#050b13');txt(v===1?'03 : 13':'00 : 13',136,14,'#ff976f',10)
+ for(let i=0;i<(v===2?2:3);i++){let x=15+i*24;r(x,8,2,17,'#aeb5bd');c.strokeStyle='#f7d496';c.lineWidth=2;c.strokeRect(x-4,24,10,8)}
+ r(260,6,37,13,'#176459');txt(v===3?'← EXIT':'EXIT →',264,15)
+ r(272,64,12,18,'#18101e');r(270,81,16,16,'#18101e');r(275,67,2,2,'#eab697')
+ if(v===4){r(119,47,13,15,'#dce1cb');r(116,61,19,17,'#20242e');r(121,52,3,3,'#111');r(127,52,3,3,'#111')}
+ if(v!==5){r(40,81,19,15,'#e26c43');r(44,77,10,5,'#bd4a3e')}
+ if(v===6)r(95,85,130,4,'#54f5ba')
+ r(91,113,138,3,'#dca751');for(let x of [86,231])r(x,5,3,115,'#b9c6d7')
+ }else{
+ for(let i=0;i<32;i++){let h=i*19%39;r(i*10,61-h,10,h+69,'#241d43');r(i*10+2,65-h,3,2,'#ffcf82')}
+ r(34,18,252,100,'#42223b');r(40,23,240,28,'#172438');txt('M A M A K   2 4',93,42,'#fff3aa',15)
+ for(let i=0;i<24;i++)r(28+11*i,51,11,12,i%2?'#fbba60':'#c85043')
+ r(47,64,226,38,'#7e443c');r(50,66,220,4,'#ffe7a0')
+ for(let i=0;i<6;i++){r(56+i*10,76,6,18,i%2?'#a7e1cb':'#ffb251');r(211+i*9,85,7,9,'#ffe5aa')}
+ r(121,75,18,16,'#cd855f');r(118,72,24,7,'#fff3ca');r(115,90,30,11,'#479c96');r(134,82,2,2,'#20182b')
+ r(30,97,260,19,'#c88956');r(29,96,262,4,'#ffe49d');r(0,116,320,14,'#18132c')
+ for(let i=0;i<Math.min(v+1,5);i++){let x=65+i*46;r(x,101,14,15,'#ce8968');r(x-2,98,17,8,'#362032');r(x-6,114,26,16,['#60c6a9','#e27963','#6c70b7'][i%3])}
+ for(let x of [12,299]){r(x,0,1,23,'#29182b');r(x-6,23,14,20,'#ffad51');r(x-4,25,10,16,'#fff59d')}
+ }}
+const help='Choose a seed, then tap an empty plot. Tap ripe crops to harvest. Sleep to grow crops and restore energy. Rain grows crops twice as fast. Visit the river for free income, collect eggs each morning and fill village orders for bonus cash. Upgrade your home and earn 5 village hearts to host the kenduri.'
+const seed=()=>({day:1,cash:24,hens:0,eggs:0,energy:8,home:0,hearts:0,bag:[0,0,0,0,0],plots:Array(6).fill(null),won:false,seen:[]})
+let s=load(seed()),tab='Farm',pick=0,note='Select a seed and tap an empty plot.'
+const crops=['Sawi','Chilli','Corn','Egg','Fish'],icons=['🌱','🌶️','🌽','🥚','🐟'],cost=[2,5,8],days=[1,2,3],price=[6,15,24,7,9],folk=['Mak Teh','Pak Din','Kak Ina','Aunty May','Uncle Raj']
+function render(){
+ let rain=s.day%4===0,k=s.hearts%5
+ art(ctx,0,s.home,Object.assign([...s.plots],{hens:s.hens}))
+ info('Day '+s.day+(rain?' · Rain':' · Sun'),'⚡ '+s.energy+'/'+(8+s.home*2),'RM '+s.cash)
+ let h='<nav>'+['Farm','Village','Market','Home'].map(t=>btn(t,t,t===tab?'go':'')).join('')+'</nav>'
+ if(tab==='Farm')h+=grid(crops.slice(0,3).map((n,i)=>btn('s'+i,n+sm('RM '+cost[i]+' · '+days[i]+'d'),i===pick?'go':'')).join(''))+'<br>'+grid(s.plots.map((p,i)=>btn('f'+i,p?icon(p.n?'🌿':icons[p.i])+crops[p.i]+sm(p.n?p.n+'d left':'Harvest'):icon('＋')+'Plant',p&&!p.n?'go':'')).join(''))
+ if(tab==='Village')h+=card('<b>'+folk[k]+' · ♥ '+s.hearts+'/5</b><p>Bring 2 × '+crops[k]+' for RM '+price[k]*4+'. You have '+s.bag[k]+'.</p>'+btn('give','Deliver order','go',s.bag[k]<2))+grid(btn('fish',icon('🎣')+'Fish'+sm('2 energy'))+btn('walk',icon('🌴')+'Explore'+sm('1 energy'))+btn('eggs',icon('🥚')+'Collect '+s.eggs, '',!s.eggs))+sm('Places found · '+(s.seen.join(', ')||'None yet'))
+ if(tab==='Market')h+='<div class=stack>'+crops.map((n,i)=>btn('m'+i,icons[i]+' '+n+' × '+s.bag[i]+' · Sell for RM '+price[i]*s.bag[i],'',!s.bag[i])).join('')+'</div>'
+ if(tab==='Home')h+=card('<b>Rumah kampung · Level '+(s.home+1)+'</b><p>'+s.hens+' hens · '+s.hearts+' village hearts</p><div class=stack>'+btn('hen','Buy hen · RM 35 · 1 egg/day','',s.hens>=3||s.cash<35)+btn('house','Upgrade · +2 energy · RM '+(80+100*s.home),'',s.home>=2||s.cash<80+s.home*100)+btn('party',s.won?'Kenduri hosted!':'Host kenduri · Lv 3 + 5 ♥','go',s.won||s.home<2||s.hearts<5)+btn('reset','Restart farm')+'</div>')
+ ui.innerHTML=h+'<br>'+btn('sleep','Sleep until tomorrow'+(rain?' · Double growth':''),'full go')
+}
+function act(a){
+ let i=+a.slice(1),p=s.plots[i],k=s.hearts%5
+ if(a==='new'){s=seed();tab='Farm';note='A fresh start.'}
+ else if(['Farm','Village','Market','Home'].includes(a)){tab=a;note={Farm:'Choose a seed, then tap a plot.',Village:'Fill orders to earn hearts. Fish at the river for free.',Market:'Sell a whole stack. Save two items for your next order.',Home:'Upgrade twice and earn five hearts for the kenduri.'}[a]}
+ else if(a==='sleep'){s.plots.forEach(x=>{if(x)x.n=Math.max(0,x.n-(s.day%4?1:2))});s.day++;s.energy=8+s.home*2;s.eggs+=s.hens;note='Good morning! '+s.plots.filter(x=>x&&!x.n).length+' crops ready.'}
+ else if(a[0]==='s'){pick=i;note=crops[i]+' selected.'}
+ else if(a.startsWith('f')&&a!=='fish'&&p&&p.n)note='Growing · sleep to advance the day.'
+ else if((a.startsWith('f')&&a!=='fish'||a==='walk'||a==='fish')&&s.energy<(a==='fish'?2:1))note='Time to sleep and restore energy.'
+ else if(a.startsWith('f')&&a!=='fish'){if(p){s.bag[p.i]++;s.plots[i]=null;s.energy--;note=crops[p.i]+' harvested. Sell in Market or deliver in Village.'}else if(s.cash>=cost[pick]){s.cash-=cost[pick];s.plots[i]={i:pick,n:days[pick]};s.energy--;note='Planted '+crops[pick]+'. Sleep to grow.'}else note='Short on cash? Fish in Village and sell at Market.'}
+ else if(a==='fish'){s.energy-=2;s.bag[4]++;note='Caught a river fish!'}
+ else if(a==='walk'){s.energy--;let place=['Bamboo grove','Old jetty','Hill orchard','Waterfall','Paddy trail'][Math.floor(Math.random()*5)],fresh=!s.seen.includes(place);if(fresh)s.seen.push(place);s.cash+=fresh?10:2;note=place+' · Found RM '+(fresh?10:2)}
+ else if(a==='eggs'){s.bag[3]+=s.eggs;s.eggs=0;note='Eggs collected.'}
+ else if(a==='give'&&s.bag[k]>=2){s.bag[k]-=2;s.hearts++;s.cash+=price[k]*4;note=folk[k]+' sends thanks! +1 heart.'}
+ else if(a[0]==='m'){s.cash+=price[i]*s.bag[i];s.bag[i]=0;note='Sold your '+crops[i]+' at the pasar.'}
+ else if(a==='hen'&&s.cash>=35&&s.hens<3){s.cash-=35;s.hens++;note='Collect eggs in Village after sleeping.'}
+ else if(a==='house'&&s.home<2&&s.cash>=80+s.home*100){s.cash-=80+s.home*100;s.home++;s.energy+=2;note='Home upgraded!'}
+ else if(a==='party'&&s.home===2&&s.hearts>=5){s.won=true;pop('Kenduri day!','Your neighbours brought rendang and kuih to celebrate your new home on day '+s.day+'. Keep farming for as long as you like.')}
+ render()
+}
+render()
+
+</script></html>
