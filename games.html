@@ -122,7 +122,82 @@ footer{gap:8px;flex-wrap:wrap}
 #panel button{min-height:44px}
 }
 @media(max-height:480px) and (orientation:landscape){dialog:has(#panel canvas){width:min(92vw,520px);padding:10px}#panel canvas{width:auto;max-width:100%;max-height:44vh;margin:auto}#desc{display:none}#panel p{margin:4px;font-size:13px}}
-[hidden]{display:none!important} @media(max-width:350px){nav{flex-wrap:wrap}.actions a{flex:1 1 100%}} @media(orientation:landscape) and (max-height:420px){.hero h1{font-size:clamp(26px,5vw,42px)}.hero .actions{gap:4px}.hero .actions a{padding-inline:7px}} </style><body class="library"><header id="home"><a class="brand" aria-label="Enrique Studio home" href="index.html"><svg width="35" height="34" viewBox="0 0 35 34" fill="#ac81ff"><path d="M8 2H35L31 9H4ZM4 13H28L24 20H0ZM4 24H30L26 31H0Z"/></svg>Enrique Studio</a><nav class="glass"><a href="index.html">Home</a><a href="games.html" aria-current="page">Games</a><a href="tools.html">Tools</a><button onclick="document.getElementById('about').showModal()">About</button></nav></header><main id="projects"><div class="intro"><small>ENRIQUE ARCADE</small><h1>Games</h1></div><div id="featured">
+[hidden]{display:none!important} @media(max-width:350px){nav{flex-wrap:wrap}.actions a{flex:1 1 100%}} @media(orientation:landscape) and (max-height:420px){.hero h1{font-size:clamp(26px,5vw,42px)}.hero .actions{gap:4px}.hero .actions a{padding-inline:7px}} @media screen{
+:root{color-scheme:dark;--edge:inset 0 1px 1px #ffffff40,inset 0 -1px 1px #ffffff10,0 12px 34px #08041e3b;--pane:linear-gradient(130deg,#ffffff20,#ffffff09 54%,#be9cff1c);--spring:cubic-bezier(.2,.8,.25,1)}
+body{margin:0;font:16px -apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",Arial,sans-serif;color:white;background:radial-gradient(ellipse at 91% 0%,#503080,transparent 56%),radial-gradient(ellipse at 4% 85%,#302156,transparent 52%),#0b0a18;min-height:100vh;min-height:100dvh}
+button,input,textarea,select,a{font-family:inherit}
+body>main,body>header#home,body>footer{width:min(90%,1540px);margin-inline:auto}
+body>header#home{height:auto;min-height:0;display:flex;align-items:center;justify-content:space-between;gap:14px;padding:clamp(18px,3.4vh,36px) 0;flex-wrap:nowrap}
+#home .brand{display:inline-flex;align-items:center;gap:10px;font-size:21px;letter-spacing:-.055em;font-weight:740;color:white;white-space:nowrap}
+#home .brand svg{width:32px;filter:drop-shadow(0 0 12px #aa79ff6b)}
+#home nav.glass,.actions a,.hero small,dialog#about,#directory .tags button,#bar{background:var(--pane);border:1px solid #ffffff36;box-shadow:var(--edge);-webkit-backdrop-filter:blur(22px) saturate(165%);backdrop-filter:blur(22px) saturate(165%)}
+#home nav.glass{display:flex;align-items:center;justify-content:center;width:auto;gap:3px;padding:5px;border-radius:99px;flex-wrap:nowrap}
+#home nav.glass>*{display:inline-flex;align-items:center;justify-content:center;padding:0 clamp(14px,1.55vw,26px);height:44px;min-height:44px;border:0;border-radius:99px;font-size:14px;font-weight:600;color:#eeeaff;background:transparent;letter-spacing:-.02em}
+#home nav.glass>[aria-current],#home nav.glass>button:focus-visible,#directory .tags button.active{color:white;background:linear-gradient(#ffffff3b,#ffffff1f);box-shadow:inset 0 1px 1px #ffffff52,0 3px 12px #10082833}
+body.front main{padding-bottom:clamp(18px,3.4vh,36px)}
+.front .hero{border-radius:clamp(25px,3vw,48px);border:1px solid #ffffff42;box-shadow:inset 0 1px 1px #ffffff38,0 26px 64px #08041c55}
+.front .hero:before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;box-shadow:inset 0 1px 2px #ffffff4d,inset 0 -1px 1px #ffffff12;z-index:2}
+.front .hero small{display:inline-flex;align-items:center;padding:9px 15px;border-radius:40px;color:#f2eaff;font-weight:650;line-height:1.2;font-family:inherit;font-size:11px;letter-spacing:.17em}
+.front h1{font-weight:740;letter-spacing:-.073em;text-wrap:balance}
+.front h1 em{color:#c4a3ff}
+.front .hero p{color:#e7e2fa;letter-spacing:-.018em;line-height:1.5}
+.front .actions{gap:12px}
+.front .hero .actions a{border-radius:99px;gap:10px;padding:0 22px;color:white;min-height:52px;font-size:16px;letter-spacing:-.025em;white-space:nowrap}
+.front .hero .actions .btn,#featured .btn{background:linear-gradient(155deg,#af8bff,#7945ea 76%,#925aef);box-shadow:var(--edge),0 8px 28px #7a40ee4a}
+.actions svg{width:19px;height:19px;flex:none}
+dialog#about{background-color:#211a39ee;border-radius:30px;color:white;padding:clamp(20px,4vw,32px);width:min(460px,90vw)}
+#about .dismiss{float:right;border-radius:50%;background:#ffffff16;font-size:22px}
+#about p{line-height:1.6;color:#e0dbf1}
+#about a{color:#ccbaff;display:inline-flex;align-items:center;min-height:44px}
+dialog::backdrop{background:#07051a99;backdrop-filter:blur(9px)}
+#directory .tags button{border-radius:99px;min-height:44px}
+#directory :is(input,textarea,select){border:1px solid #ffffff30;background:#110e245c;border-radius:16px;color:white}
+#directory option{background:#211933}
+#featured a,.sheet{border-radius:28px}
+:is(a,button,input,select,textarea,summary):focus-visible{outline:3px solid #edd4ff;outline-offset:3px}
+a,button{transition:transform .25s var(--spring),background-color .24s,box-shadow .24s,color .24s}
+@media(hover:hover){
+#home nav.glass>*:hover,#directory .tags button:hover{background-color:#ffffff19;color:white}
+.front .actions a:hover,#featured a:hover{transform:translateY(-3px);box-shadow:var(--edge),0 8px 26px #bb91ff47}
+}
+#home nav>*:active,.actions a:active,button:active{transform:scale(.96)}
+@media(max-width:800px){
+body>header#home{flex-direction:column;justify-content:center;gap:7px;padding:10px 0 16px}
+#home .brand{font-size:18px;min-height:38px}
+#home .brand svg{width:26px}
+#home nav.glass{width:min(100%,450px);gap:0;padding:4px}
+#home nav.glass>*{padding:0;flex:1;font-size:clamp(12px,3.45vw,14px)}
+}
+@media(max-width:720px),(max-aspect-ratio:10/11){
+.front .hero .actions a{font-size:14px;padding:0 13px;min-height:46px;gap:6px}
+.front .actions{gap:8px}
+.front .hero small{font-size:10px;padding:7px 11px}
+.front .hero .art{min-height:140px}
+}
+@media(max-width:380px){
+.front .hero .actions a{flex:1 1 auto;padding:0 7px;font-size:13px}
+.actions svg{width:16px}
+}
+@media(orientation:landscape) and (max-height:510px) and (min-width:510px){
+body>header#home{flex-direction:row;justify-content:space-between;padding:6px 0}
+#home .brand{font-size:16px}
+#home nav.glass{width:min(62%,390px);padding:2px}
+#home nav.glass>*{font-size:12px;padding:0;flex:1}
+body.front main{padding-bottom:8px}
+.front .hero .actions a{min-height:44px;font-size:13px;padding:0 10px}
+.front .hero small{padding:5px 10px}
+.front .hero p{font-size:14px}
+}
+@media(prefers-reduced-motion:no-preference){
+#home{view-transition-name:studio-header}
+@keyframes arrive{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:none}}
+.front .copy,dialog[open],.intro{animation:arrive .38s var(--spring) both}
+::view-transition-old(root),::view-transition-new(root){animation-duration:.24s}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after,::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+}
+@view-transition{navigation:auto}
+</style><body class="library"><header id="home"><a class="brand" aria-label="Enrique Studio home" href="index.html"><svg width="35" height="34" viewBox="0 0 35 34" fill="#ac81ff"><path d="M8 2H35L31 9H4ZM4 13H28L24 20H0ZM4 24H30L26 31H0Z"/></svg>Enrique Studio</a><nav class="glass"><a href="index.html">Home</a><a href="games.html" aria-current="page">Games</a><a href="tools.html">Tools</a><a href="tools.html?category=Lab">Lab</a><button onclick="document.getElementById('about').showModal()">About</button></nav></header><main id="projects"><div class="intro"><small>ENRIQUE ARCADE</small><h1>Games</h1></div><div id="featured">
 <a href="#gerai-rush"><canvas width="480" height="200"></canvas><small>ARCADE · 60 SECONDS</small><h3>Gerai Rush</h3><p>Tap the food or drink each customer orders before their patience runs out. Chain correct orders for a bigger score.</p><span class="btn">▶ &nbsp; Play now</span></a>
 <a href="#pasar-malam-tycoon"><canvas width="480" height="200"></canvas><small>SIMULATION · RUNCIT ALI</small><h3>Pasar Malam Tycoon</h3><p>Start with RM250. Stock your stall, set prices and open for the night. Tap orders to serve customers and grow your business.</p><span class="btn">▶ &nbsp; Play now</span></a><a href="#neon-rush"><canvas width="320" height="155"></canvas><small>ARCADE · ENDLESS</small><h3>Neon Rush</h3><p>Steer through a neon mountain pass. Switch lanes to dodge barriers as the highway speeds up.</p><span class="btn">▶ &nbsp; Play now</span></a></div></main><div hidden id="player"><div id="bar"><a href="#projects">← Games</a><strong></strong><button id="full">⛶ Fullscreen</button></div></div><dialog><button id="close" aria-label="Close">×</button><h2 id="title"></h2><p id="desc"></p><div id="panel"></div></dialog>
 <footer><span>© Enrique Studio</span><a href="#home">Back to top ↑</a></footer><dialog id="about"><button class="dismiss" aria-label="Close" onclick="this.parentNode.close()">×</button><h2>Enrique Studio</h2><p>Enrique’s independent studio for Malaysian street food games, arcade experiments and everyday browser tools.</p><a href="games.html">Games ↗</a> &nbsp; <a href="tools.html">Tools ↗</a></dialog><script>const $=s=>document.querySelector(s),items=[['Neon Rush','Dodge barriers on a neon mountain highway.','Games'],['Palette Maker','Generate six matching colors and copy their hex codes.','Tools'],['Focus Timer','Set a timer for a focused work session.','Tools'],['About Enrique Studio','An independent collection of browser games, creative tools and small experiments by Enrique. Everything runs on your device.']]
